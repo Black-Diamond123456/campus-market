@@ -760,7 +760,6 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20.8 8.8c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"></path>
                     </svg>
-                    <span class="count-badge" id="favorites-count" hidden>0</span>
                 </button>
                 <button class="icon-button" id="cart-button" type="button" aria-label="Shopping cart">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -954,31 +953,12 @@
         const campusAuth = window.CampusMarketAuth;
         const welcomeUser = document.getElementById("welcome-user");
         let toastTimeout;
-        let favoritesCount = 0;
 
         function showToast(message) {
             toast.textContent = message;
             toast.classList.add("visible");
             window.clearTimeout(toastTimeout);
             toastTimeout = window.setTimeout(() => toast.classList.remove("visible"), 2600);
-        }
-
-        async function requireSignedInUser() {
-            try {
-                const { user, error } = await campusAuth.getUser();
-                if (error) {
-                    showToast(error.message);
-                    return false;
-                }
-                if (!user) {
-                    window.location.assign(campusAuth.authUrl("signup", "index.html"));
-                    return false;
-                }
-                return true;
-            } catch (error) {
-                showToast(`Could not check your account: ${error instanceof Error ? error.message : String(error)}`);
-                return false;
-            }
         }
 
         function filterProducts() {
@@ -1002,13 +982,8 @@
             showToast("Shopping cart coming soon.");
         });
 
-        document.getElementById("favorites-button").addEventListener("click", async () => {
-            if (!await requireSignedInUser()) return;
-            favoritesCount = favoritesCount === 0 ? 1 : 0;
-            const badge = document.getElementById("favorites-count");
-            badge.textContent = favoritesCount;
-            badge.hidden = favoritesCount === 0;
-            showToast(favoritesCount ? "Favorites are coming soon." : "Your favorites are clear.");
+        document.getElementById("favorites-button").addEventListener("click", () => {
+            showToast("Favorites coming soon.");
         });
 
         signInButton.addEventListener("click", async () => {
