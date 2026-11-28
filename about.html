@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Learn about Campus Market, the student-built campus marketplace.">
+    <title>About Us — Campus Market</title>
+    <style>
+        :root {
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f8fb;
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 3;
+            top: 0;
+            height: 66px;
+            border-bottom: 1px solid #f0f0f2;
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            display: flex;
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #565862;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .hero {
+            overflow: hidden;
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+        }
+
+        .hero-inner {
+            width: min(1000px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 72px 0 76px;
+        }
+
+        .eyebrow {
+            margin: 0 0 13px;
+            color: rgba(255, 255, 255, .88);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 700px;
+            margin: 0;
+            font-size: clamp(42px, 7vw, 68px);
+            font-weight: 790;
+            letter-spacing: -3.2px;
+            line-height: 1.02;
+        }
+
+        .hero-copy {
+            max-width: 670px;
+            margin: 20px 0 0;
+            color: rgba(255, 255, 255, .92);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        main {
+            width: min(1000px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 54px 0 70px;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+            align-items: stretch;
+            gap: 22px;
+        }
+
+        .story-card,
+        .mission-card,
+        .founder-card,
+        .value-card {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(27, 24, 40, .045);
+        }
+
+        .story-card {
+            padding: 31px;
+        }
+
+        .section-label {
+            margin: 0 0 10px;
+            color: #a247bf;
+            font-size: 11px;
+            font-weight: 750;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 760;
+            letter-spacing: -.8px;
+            line-height: 1.2;
+        }
+
+        .story-card p:not(.section-label) {
+            margin: 15px 0 0;
+            color: #646570;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .founder-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 28px;
+            background: linear-gradient(145deg, #fff, #fcf6ff);
+        }
+
+        .founder-icon {
+            display: grid;
+            width: 47px;
+            height: 47px;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #fff0e5, #f8e9fb);
+            color: #b04dc2;
+        }
+
+        .founder-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+
+        .founder-card h2 {
+            font-size: 20px;
+        }
+
+        .founder-card p {
+            margin: 12px 0 0;
+            color: #696a74;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .founder-names {
+            display: grid;
+            gap: 9px;
+            margin-top: 21px;
+        }
+
+        .founder-name {
+            padding: 10px 12px;
+            border: 1px solid #f0e5f4;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, .85);
+            color: #514655;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .mission-card {
+            display: grid;
+            grid-template-columns: 190px 1fr;
+            align-items: center;
+            gap: 26px;
+            margin-top: 22px;
+            padding: 29px 31px;
+            background: linear-gradient(110deg, #fff8f1, #fbf4fd);
+        }
+
+        .mission-title {
+            color: #a247bf;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .mission-card p {
+            margin: 0;
+            color: #494a54;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.65;
+        }
+
+        .values-section {
+            padding-top: 55px;
+        }
+
+        .values-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .values-heading h2 {
+            font-size: 27px;
+        }
+
+        .values-heading p {
+            max-width: 420px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .value-card {
+            min-height: 180px;
+            padding: 22px;
+        }
+
+        .value-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            margin-bottom: 17px;
+            border-radius: 12px;
+            background: #fff0e8;
+            color: #df743d;
+        }
+
+        .value-card:nth-child(2) .value-icon {
+            background: #f6eafa;
+            color: #a64dd0;
+        }
+
+        .value-card:nth-child(3) .value-icon {
+            background: #fff0f2;
+            color: #df5579;
+        }
+
+        .value-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .value-card h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .value-card p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .closing {
+            margin-top: 45px;
+            padding: 34px;
+            border-radius: 17px;
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+            text-align: center;
+        }
+
+        .closing h2 {
+            font-size: 26px;
+        }
+
+        .closing p {
+            margin: 10px 0 20px;
+            color: rgba(255, 255, 255, .9);
+            font-size: 14px;
+        }
+
+        .closing-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .closing-links a {
+            display: inline-flex;
+            min-height: 41px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 17px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 8px;
+            background: #fff;
+            color: #252630;
+            font-size: 12px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: transform .18s;
+        }
+
+        .closing-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        .closing-links a.secondary {
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
+        }
+
+        .site-footer {
+            padding: 22px 24px;
+            border-top: 1px solid var(--line);
+            background: #fff;
+            color: #777984;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .site-footer a {
+            color: #a247bf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .header-inner,
+            .hero-inner,
+            main {
+                width: calc(100% - 36px);
+            }
+
+            .hero-inner {
+                padding: 55px 0;
+            }
+
+            main {
+                padding-top: 32px;
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .mission-card {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 24px;
+            }
+
+            .values-heading {
+                display: block;
+            }
+
+            .values-heading p {
+                margin-top: 9px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 11px;
+            }
+
+            .value-card {
+                min-height: 0;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .site-header {
+                height: 60px;
+            }
+
+            .header-inner,
+            .hero-inner,
+            main {
+                width: calc(100% - 28px);
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .nav-links a:first-child {
+                display: none;
+            }
+
+            h1 {
+                letter-spacing: -2px;
+            }
+
+            .hero-copy {
+                font-size: 15px;
+            }
+
+            .story-card,
+            .founder-card {
+                padding: 22px;
+            }
+
+            .closing {
+                padding: 26px 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Market home">
+                <span class="brand-mark">CM</span>
+                <span>Campus Market</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="shop.html">Shop</a>
+                <a href="sell.html">Sell an item</a>
+                <a href="index.html">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="about-title">
+        <div class="hero-inner">
+            <p class="eyebrow">Our story</p>
+            <h1 id="about-title">Campus life has a marketplace of its own.</h1>
+            <p class="hero-copy">Campus Market was born on campus, from the everyday problems students face. Finding what you need, selling what you don't, and trusting who you're dealing with shouldn't be hard.</p>
+        </div>
+    </section>
+
+    <main>
+        <div class="story-grid">
+            <section class="story-card" aria-labelledby="story-title">
+                <p class="section-label">Built by students, for students</p>
+                <h2 id="story-title">We know campus life because we live it.</h2>
+                <p>We're Anisiebo Henry Emmanuel and Osondu Samuel Chinedu, two undergraduates who saw these frustrations firsthand and decided to fix them.</p>
+                <p>We built Campus Market as a place where students can buy, sell, and discover products and services within their own campus community.</p>
+                <p>Because we're students too, we build for real student life: tight budgets, busy schedules, and the need for people you can trust.</p>
+            </section>
+
+            <aside class="founder-card" aria-labelledby="founders-title">
+                <span class="founder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3.5"></circle>
+                        <path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20M16 5a3.5 3.5 0 0 1 0 6.8M18 14a5.5 5.5 0 0 1 3.5 5.2V20"></path>
+                    </svg>
+                </span>
+                <p class="section-label">Meet the founders</p>
+                <h2 id="founders-title">Two students. One campus-first idea.</h2>
+                <div class="founder-names">
+                    <div class="founder-name">Anisiebo Henry Emmanuel</div>
+                    <div class="founder-name">Osondu Samuel Chinedu</div>
+                </div>
+            </aside>
+        </div>
+
+        <section class="mission-card" aria-labelledby="mission-title">
+            <div class="mission-title" id="mission-title">Our mission</div>
+            <p>To make campus buying and selling simple, safe, and affordable for every student.</p>
+        </section>
+
+        <section class="values-section" aria-labelledby="values-title">
+            <div class="values-heading">
+                <div>
+                    <p class="section-label">What we stand for</p>
+                    <h2 id="values-title">A marketplace with campus values.</h2>
+                </div>
+                <p>Every part of Campus Market starts with what matters to students and the communities they create together.</p>
+            </div>
+
+            <div class="values-grid">
+                <article class="value-card">
+                    <span class="value-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"></path>
+                        </svg>
+                    </span>
+                    <h3>Community</h3>
+                    <p>By students, for students. Find what you need within the campus community you already know.</p>
+                </article>
+                <article class="value-card">
+                    <span class="value-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </span>
+                    <h3>Trust</h3>
+                    <p>Real people from your own campus, with direct conversations that help buyers and sellers connect.</p>
+                </article>
+                <article class="value-card">
+                    <span class="value-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </span>
+                    <h3>Affordability</h3>
+                    <p>Fair deals that respect a student budget and make it easier to get more from campus life.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="closing" aria-labelledby="closing-title">
+            <h2 id="closing-title">Join us and put campus first.</h2>
+            <p>Discover the marketplace made for student life.</p>
+            <div class="closing-links">
+                <a href="shop.html">Explore the marketplace</a>
+                <a class="secondary" href="sell.html">List an item</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Campus Market · By students, for students · <a href="index.html">Visit the marketplace</a>
+    </footer>
+</body>
+
+</html>

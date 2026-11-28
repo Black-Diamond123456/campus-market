@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Private conversations between CampusMarket buyers and sellers.">
+    <title>Inbox — CampusMarket</title>
+    <style>
+        :root {
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #f8f8fb;
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .site-header {
+            height: 66px;
+            border-bottom: 1px solid #f0f0f2;
+            background: #fff;
+        }
+
+        .header-inner {
+            display: flex;
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .nav-links a {
+            color: #565862;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .page-heading {
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+        }
+
+        .page-heading-inner {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 27px 0;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            font-size: 29px;
+            font-weight: 780;
+            letter-spacing: -1px;
+        }
+
+        .welcome {
+            margin: 0 0 5px;
+            color: rgba(255, 255, 255, .88);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        main {
+            display: grid;
+            width: min(1120px, calc(100% - 48px));
+            height: min(680px, calc(100vh - 190px));
+            min-height: 470px;
+            grid-template-columns: 310px minmax(0, 1fr);
+            margin: 25px auto 40px;
+            overflow: hidden;
+            border: 1px solid #e8e8ed;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(27, 24, 40, .05);
+        }
+
+        .inbox-panel {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            border-right: 1px solid #ececf0;
+        }
+
+        .inbox-title {
+            display: flex;
+            min-height: 61px;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 17px;
+            border-bottom: 1px solid #ececf0;
+        }
+
+        .inbox-title h2 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .conversation-list {
+            flex: 1;
+            overflow: auto;
+        }
+
+        .conversation-button {
+            display: block;
+            width: 100%;
+            padding: 15px 17px;
+            border: 0;
+            border-bottom: 1px solid #f0f0f3;
+            background: #fff;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .conversation-button:hover,
+        .conversation-button.active {
+            background: #fbf5fd;
+        }
+
+        .conversation-button.active {
+            box-shadow: inset 3px 0 #b354ce;
+        }
+
+        .conversation-name {
+            display: block;
+            overflow: hidden;
+            font-size: 13px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .conversation-meta,
+        .conversation-preview {
+            display: block;
+            margin-top: 5px;
+            overflow: hidden;
+            color: #84858e;
+            font-size: 11px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .list-message {
+            padding: 20px 17px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .list-message.error {
+            color: #9c263c;
+        }
+
+        .thread {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+        }
+
+        .thread-heading {
+            display: flex;
+            min-height: 61px;
+            flex: 0 0 auto;
+            flex-direction: column;
+            justify-content: center;
+            padding: 9px 18px;
+            border-bottom: 1px solid #ececf0;
+        }
+
+        .thread-heading strong {
+            font-size: 14px;
+        }
+
+        .thread-heading span {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .payment-details {
+            display: none;
+            flex: 0 0 auto;
+            padding: 12px 18px;
+            border-bottom: 1px solid #f0e2f5;
+            background: #fcf7fe;
+            color: #4a3e50;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .payment-details.visible {
+            display: block;
+        }
+
+        .payment-details strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #34293a;
+        }
+
+        .payment-warning {
+            margin: 5px 0 0;
+            color: #826c88;
+            font-size: 10px;
+        }
+
+        .message-status {
+            display: none;
+            padding: 10px 18px;
+            background: #fff6f6;
+            color: #9c263c;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .message-status.visible {
+            display: block;
+        }
+
+        .message-list {
+            display: flex;
+            min-height: 0;
+            flex: 1;
+            flex-direction: column;
+            gap: 11px;
+            overflow-y: auto;
+            padding: 18px;
+            background: #fdfcfe;
+        }
+
+        .empty-thread {
+            display: grid;
+            flex: 1;
+            place-items: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .message {
+            max-width: min(78%, 480px);
+            align-self: flex-start;
+            padding: 10px 12px;
+            border: 1px solid #e9e7ed;
+            border-radius: 12px 12px 12px 3px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(27, 24, 40, .04);
+        }
+
+        .message.own {
+            align-self: flex-end;
+            border-color: #efdbf5;
+            border-radius: 12px 12px 3px 12px;
+            background: #fbf2fe;
+        }
+
+        .message-sender {
+            display: block;
+            margin-bottom: 4px;
+            color: #a247bf;
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .message-body {
+            margin: 0;
+            color: #34353d;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .message-time {
+            display: block;
+            margin-top: 6px;
+            color: #8a8b94;
+            font-size: 9px;
+            text-align: right;
+        }
+
+        .receipt-link {
+            display: block;
+            margin-top: 8px;
+        }
+
+        .receipt-link img {
+            display: block;
+            max-width: min(260px, 100%);
+            max-height: 220px;
+            border: 1px solid #e6e3e9;
+            border-radius: 7px;
+            object-fit: contain;
+        }
+
+        .receipt-caption {
+            display: block;
+            margin-top: 4px;
+            color: #777984;
+            font-size: 10px;
+        }
+
+        .composer {
+            flex: 0 0 auto;
+            padding: 12px 15px;
+            border-top: 1px solid #ececf0;
+            background: #fff;
+        }
+
+        .selected-file {
+            display: none;
+            margin: 0 0 8px;
+            color: #6f5279;
+            font-size: 11px;
+        }
+
+        .selected-file.visible {
+            display: block;
+        }
+
+        .composer-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 9px;
+        }
+
+        .composer textarea {
+            min-width: 0;
+            min-height: 42px;
+            max-height: 120px;
+            flex: 1;
+            padding: 11px 12px;
+            border: 1px solid #dedfe6;
+            border-radius: 9px;
+            outline: 0;
+            font-size: 13px;
+            line-height: 1.4;
+            resize: vertical;
+        }
+
+        .composer textarea:focus {
+            border-color: #b859d3;
+            box-shadow: 0 0 0 3px rgba(184, 89, 211, .1);
+        }
+
+        .attach-button,
+        .send-button {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 auto;
+            place-items: center;
+            border: 0;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .attach-button {
+            background: #f6edf9;
+            color: #a247bf;
+        }
+
+        .send-button {
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            color: #fff;
+        }
+
+        .attach-button:disabled,
+        .send-button:disabled {
+            cursor: not-allowed;
+            opacity: .55;
+        }
+
+        .attach-button svg,
+        .send-button svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            clip-path: inset(50%);
+        }
+
+        @media (max-width: 760px) {
+            .site-header {
+                height: 60px;
+            }
+
+            .header-inner,
+            .page-heading-inner {
+                width: calc(100% - 32px);
+            }
+
+            main {
+                width: calc(100% - 24px);
+                height: calc(100vh - 150px);
+                min-height: 420px;
+                grid-template-columns: 230px minmax(0, 1fr);
+                margin-top: 14px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .header-inner {
+                width: calc(100% - 24px);
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            main {
+                position: relative;
+                display: block;
+                width: calc(100% - 16px);
+                height: calc(100vh - 135px);
+                min-height: 400px;
+                margin: 10px auto 20px;
+                border-radius: 11px;
+            }
+
+            .inbox-panel {
+                height: 100%;
+                border-right: 0;
+            }
+
+            .thread {
+                position: absolute;
+                z-index: 1;
+                inset: 0;
+                display: none;
+                background: #fff;
+            }
+
+            main.thread-open .thread {
+                display: flex;
+            }
+
+            main.thread-open .inbox-panel {
+                display: none;
+            }
+
+            .back-to-inbox {
+                display: inline-block !important;
+            }
+        }
+
+        .back-to-inbox {
+            display: none;
+            margin: 0 0 4px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #a247bf;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="CampusMarket home">
+                <span class="brand-mark">CM</span>
+                <span>CampusMarket</span>
+            </a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="shop.html">Shop</a>
+                <a href="sell.html">Sell an item</a>
+                <a href="about.html">About us</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-heading">
+        <div class="page-heading-inner">
+            <p class="welcome" id="welcome-user" hidden></p>
+            <h1>Inbox</h1>
+        </div>
+    </section>
+
+    <main id="messages-layout">
+        <aside class="inbox-panel" aria-label="Your conversations">
+            <div class="inbox-title">
+                <h2>Messages</h2>
+            </div>
+            <div class="conversation-list" id="conversation-list">
+                <p class="list-message" id="inbox-message">Loading conversations…</p>
+            </div>
+        </aside>
+
+        <section class="thread" aria-label="Conversation">
+            <div class="thread-heading">
+                <button class="back-to-inbox" id="back-to-inbox" type="button">← All messages</button>
+                <strong id="thread-title">Choose a conversation</strong>
+                <span id="thread-subtitle">Your private conversations appear here.</span>
+            </div>
+            <div class="payment-details" id="payment-details"></div>
+            <div class="message-status" id="message-status" role="status" aria-live="polite"></div>
+            <div class="message-list" id="message-list">
+                <div class="empty-thread" id="empty-thread">Select a conversation to view messages. Buyers can send a payment receipt here; sellers should confirm payments directly with their bank.</div>
+            </div>
+            <form class="composer" id="message-form">
+                <p class="selected-file" id="selected-file"></p>
+                <div class="composer-row">
+                    <textarea id="message-body" maxlength="4000" placeholder="Write a message..." aria-label="Message" disabled></textarea>
+                    <label class="attach-button" for="receipt-file" title="Attach payment receipt">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m8 12.5 7.8-7.8a3.2 3.2 0 0 1 4.5 4.5l-9.2 9.2a5 5 0 0 1-7.1-7.1l9.2-9.2"></path>
+                        </svg>
+                    </label>
+                    <input class="file-input" id="receipt-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Attach payment receipt image" disabled>
+                    <button class="send-button" id="send-button" type="submit" aria-label="Send message" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m22 2-7 20-4-9-9-4Z"></path>
+                            <path d="M22 2 11 13"></path>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const campusAuth = window.CampusMarketAuth;
+        const layout = document.getElementById("messages-layout");
+        const inboxList = document.getElementById("conversation-list");
+        const inboxMessage = document.getElementById("inbox-message");
+        const messageList = document.getElementById("message-list");
+        const messageForm = document.getElementById("message-form");
+        const messageBody = document.getElementById("message-body");
+        const receiptFile = document.getElementById("receipt-file");
+        const sendButton = document.getElementById("send-button");
+        const selectedFile = document.getElementById("selected-file");
+        const messageStatus = document.getElementById("message-status");
+        const paymentDetails = document.getElementById("payment-details");
+        const currentParams = new URLSearchParams(window.location.search);
+        const requestedConversationId = currentParams.get("conversation");
+        let currentUser = null;
+        let activeConversation = null;
+        let conversations = [];
+        let realtimeChannel = null;
+
+        function setMessageStatus(message) {
+            messageStatus.textContent = message;
+            messageStatus.classList.toggle("visible", Boolean(message));
+        }
+
+        function setComposerEnabled(enabled) {
+            messageBody.disabled = !enabled;
+            receiptFile.disabled = !enabled;
+            sendButton.disabled = !enabled;
+            messageForm.dataset.enabled = String(enabled);
+        }
+
+        function friendlyDate(value) {
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+        }
+
+        function conversationLabel(conversation) {
+            return conversation.listingName || "CampusMarket item";
+        }
+
+        function renderInbox() {
+            inboxList.replaceChildren();
+            if (conversations.length === 0) {
+                const message = document.createElement("p");
+                message.className = "list-message";
+                message.textContent = "No conversations yet. Open an item in the shop and choose “Message seller” to start one.";
+                inboxList.append(message);
+                return;
+            }
+
+            conversations.forEach(conversation => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `conversation-button${activeConversation && activeConversation.id === conversation.id ? " active" : ""}`;
+                button.addEventListener("click", () => openConversation(conversation));
+
+                const name = document.createElement("span");
+                name.className = "conversation-name";
+                name.textContent = conversationLabel(conversation);
+
+                const role = document.createElement("span");
+                role.className = "conversation-meta";
+                role.textContent = conversation.seller_id === currentUser.id ? "Buyer conversation" : "Seller conversation";
+
+                const preview = document.createElement("span");
+                preview.className = "conversation-preview";
+                preview.textContent = conversation.latestMessage || "Start the conversation";
+
+                button.append(name, role, preview);
+                inboxList.append(button);
+            });
+        }
+
+        async function loadInbox() {
+            inboxMessage.textContent = "Loading conversations…";
+            inboxMessage.className = "list-message";
+            inboxList.replaceChildren(inboxMessage);
+
+            const { data, error } = await campusAuth.client
+                .from("listing_conversations")
+                .select("id, listing_id, buyer_id, seller_id, created_at")
+                .order("created_at", { ascending: false });
+            if (error) throw error;
+
+            conversations = data;
+            const listingIds = [...new Set(conversations.map(conversation => conversation.listing_id))];
+            const conversationIds = conversations.map(conversation => conversation.id);
+
+            if (listingIds.length) {
+                const { data: listings, error: listingError } = await campusAuth.client
+                    .from("product_listings")
+                    .select("id, name")
+                    .in("id", listingIds);
+                if (listingError) throw listingError;
+                const names = new Map(listings.map(listing => [listing.id, listing.name]));
+                conversations.forEach(conversation => {
+                    conversation.listingName = names.get(conversation.listing_id) || "CampusMarket item";
+                });
+            }
+
+            if (conversationIds.length) {
+                const { data: messages, error: messagesError } = await campusAuth.client
+                    .from("listing_messages")
+                    .select("conversation_id, body, receipt_path, created_at")
+                    .in("conversation_id", conversationIds)
+                    .order("created_at", { ascending: false })
+                    .range(0, 999);
+                if (messagesError) throw messagesError;
+
+                const latest = new Map();
+                messages.forEach(message => {
+                    if (!latest.has(message.conversation_id)) {
+                        latest.set(message.conversation_id, message.body || "Payment receipt attached");
+                    }
+                });
+                conversations.forEach(conversation => {
+                    conversation.latestMessage = latest.get(conversation.id) || "";
+                });
+            }
+
+            renderInbox();
+            if (requestedConversationId) {
+                const conversation = conversations.find(item => item.id === requestedConversationId);
+                if (conversation) {
+                    await openConversation(conversation);
+                } else {
+                    setMessageStatus("That conversation is unavailable or you do not have access to it.");
+                }
+            }
+        }
+
+        async function renderMessage(message) {
+            const bubble = document.createElement("article");
+            bubble.className = `message${message.sender_id === currentUser.id ? " own" : ""}`;
+
+            const sender = document.createElement("span");
+            sender.className = "message-sender";
+            sender.textContent = message.sender_id === currentUser.id
+                ? "You"
+                : activeConversation.seller_id === currentUser.id ? "Buyer" : "Seller";
+            bubble.append(sender);
+
+            if (message.body) {
+                const body = document.createElement("p");
+                body.className = "message-body";
+                body.textContent = message.body;
+                bubble.append(body);
+            }
+
+            if (message.receipt_path) {
+                const { data, error } = await campusAuth.client.storage
+                    .from("payment-receipts")
+                    .createSignedUrl(message.receipt_path, 300);
+                if (error) throw error;
+
+                const link = document.createElement("a");
+                link.className = "receipt-link";
+                link.href = data.signedUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                const image = document.createElement("img");
+                image.src = data.signedUrl;
+                image.alt = "Payment receipt shared in this private conversation";
+                image.loading = "lazy";
+
+                const caption = document.createElement("span");
+                caption.className = "receipt-caption";
+                caption.textContent = "Payment receipt · open image";
+                link.append(image, caption);
+                bubble.append(link);
+            }
+
+            const time = document.createElement("time");
+            time.className = "message-time";
+            time.dateTime = message.created_at;
+            time.textContent = friendlyDate(message.created_at);
+            bubble.append(time);
+            return bubble;
+        }
+
+        async function loadMessages(conversationId) {
+            const { data, error } = await campusAuth.client
+                .from("listing_messages")
+                .select("id, conversation_id, sender_id, body, receipt_path, created_at")
+                .eq("conversation_id", conversationId)
+                .order("created_at", { ascending: true })
+                .range(0, 999);
+            if (error) throw error;
+
+            messageList.replaceChildren();
+            if (data.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "empty-thread";
+                empty.textContent = "No messages yet. Say hello, or attach a payment receipt after you pay.";
+                messageList.append(empty);
+                return;
+            }
+
+            for (const message of data) {
+                messageList.append(await renderMessage(message));
+            }
+            messageList.scrollTop = messageList.scrollHeight;
+        }
+
+        async function loadPaymentDetails(conversation) {
+            paymentDetails.classList.remove("visible");
+            paymentDetails.replaceChildren();
+
+            const { data, error } = await campusAuth.client
+                .from("listing_payment_details")
+                .select("bank_name, account_number")
+                .eq("listing_id", conversation.listing_id)
+                .maybeSingle();
+            if (error) throw error;
+
+            const heading = document.createElement("strong");
+            const detailLine = document.createElement("span");
+            const warning = document.createElement("p");
+            warning.className = "payment-warning";
+            warning.textContent = "A receipt image is not proof of payment. The seller should confirm funds have arrived directly with their bank.";
+
+            if (data) {
+                heading.textContent = "Seller payment details · private to this conversation";
+                detailLine.textContent = `${data.bank_name} · Account number: ${data.account_number}`;
+            } else {
+                heading.textContent = "Seller payment details";
+                detailLine.textContent = "The seller has not added payment details for this listing.";
+            }
+
+            paymentDetails.append(heading, detailLine, warning);
+            paymentDetails.classList.add("visible");
+        }
+
+        async function openConversation(conversation) {
+            activeConversation = conversation;
+            layout.classList.add("thread-open");
+            renderInbox();
+            document.getElementById("thread-title").textContent = conversation.listingName || "CampusMarket item";
+            document.getElementById("thread-subtitle").textContent = conversation.seller_id === currentUser.id
+                ? "Private conversation with a buyer"
+                : "Private conversation with the seller";
+            setComposerEnabled(true);
+            setMessageStatus("");
+            const query = new URLSearchParams(window.location.search);
+            query.set("conversation", conversation.id);
+            window.history.replaceState(null, "", `${window.location.pathname}?${query}`);
+
+            try {
+                await Promise.all([
+                    loadPaymentDetails(conversation),
+                    loadMessages(conversation.id)
+                ]);
+            } catch (error) {
+                setMessageStatus(`Could not load conversation: ${error instanceof Error ? error.message : String(error)}`);
+            }
+
+            if (realtimeChannel) await campusAuth.client.removeChannel(realtimeChannel);
+            realtimeChannel = campusAuth.client
+                .channel(`listing-messages-${conversation.id}`)
+                .on("postgres_changes", {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "listing_messages",
+                    filter: `conversation_id=eq.${conversation.id}`
+                }, () => {
+                    loadMessages(conversation.id).catch(error => {
+                        setMessageStatus(`Could not refresh messages: ${error instanceof Error ? error.message : String(error)}`);
+                    });
+                    loadInbox().catch(error => console.error("Could not refresh inbox:", error));
+                })
+                .subscribe();
+        }
+
+        document.getElementById("back-to-inbox").addEventListener("click", () => {
+            layout.classList.remove("thread-open");
+        });
+
+        receiptFile.addEventListener("change", () => {
+            const file = receiptFile.files[0];
+            if (!file) {
+                selectedFile.textContent = "";
+                selectedFile.classList.remove("visible");
+                return;
+            }
+
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                receiptFile.value = "";
+                selectedFile.textContent = "Choose a JPG, PNG, or WebP image smaller than 5 MB.";
+                selectedFile.classList.add("visible");
+                return;
+            }
+
+            selectedFile.textContent = `Receipt attached: ${file.name}`;
+            selectedFile.classList.add("visible");
+        });
+
+        messageForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            if (!activeConversation || messageForm.dataset.enabled !== "true") return;
+
+            const body = messageBody.value.trim();
+            const file = receiptFile.files[0];
+            if (!body && !file) {
+                setMessageStatus("Write a message or attach a receipt before sending.");
+                return;
+            }
+
+            sendButton.disabled = true;
+            setMessageStatus("");
+            let receiptPath = null;
+            try {
+                if (file) {
+                    const extensionByType = {
+                        "image/jpeg": "jpg",
+                        "image/png": "png",
+                        "image/webp": "webp"
+                    };
+                    const extension = extensionByType[file.type];
+                    if (!extension || file.size > 5 * 1024 * 1024) {
+                        throw new Error("Choose a JPG, PNG, or WebP image smaller than 5 MB.");
+                    }
+
+                    receiptPath = `${activeConversation.id}/${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+                    const { error: uploadError } = await campusAuth.client.storage
+                        .from("payment-receipts")
+                        .upload(receiptPath, file, {
+                            cacheControl: "300",
+                            contentType: file.type,
+                            upsert: false
+                        });
+                    if (uploadError) throw uploadError;
+                }
+
+                const { error } = await campusAuth.client
+                    .from("listing_messages")
+                    .insert({
+                        conversation_id: activeConversation.id,
+                        sender_id: currentUser.id,
+                        body: body || null,
+                        receipt_path: receiptPath
+                    });
+                if (error) {
+                    if (receiptPath) {
+                        const { error: cleanupError } = await campusAuth.client.storage
+                            .from("payment-receipts")
+                            .remove([receiptPath]);
+                        if (cleanupError) {
+                            throw new Error(`Could not send message: ${error.message}. Uploaded receipt cleanup failed: ${cleanupError.message}`);
+                        }
+                    }
+                    throw error;
+                }
+
+                messageBody.value = "";
+                receiptFile.value = "";
+                selectedFile.textContent = "";
+                selectedFile.classList.remove("visible");
+                await Promise.all([
+                    loadMessages(activeConversation.id),
+                    loadInbox()
+                ]);
+            } catch (error) {
+                setMessageStatus(`Could not send message: ${error instanceof Error ? error.message : String(error)}`);
+            } finally {
+                sendButton.disabled = false;
+            }
+        });
+
+        async function initializeMessages() {
+            setComposerEnabled(false);
+            if (!campusAuth.configured) {
+                inboxList.innerHTML = "";
+                const error = document.createElement("p");
+                error.className = "list-message error";
+                error.textContent = "Authentication is not configured. Add your Supabase project URL and publishable key.";
+                inboxList.append(error);
+                return;
+            }
+
+            try {
+                const { user, error } = await campusAuth.getUser();
+                if (error) throw error;
+                if (!user) {
+                    window.location.replace(campusAuth.authUrl("login", "messages.html"));
+                    return;
+                }
+
+                currentUser = user;
+                const welcome = document.getElementById("welcome-user");
+                welcome.textContent = `Welcome, ${campusAuth.displayNameForUser(user)}`;
+                welcome.hidden = false;
+                await loadInbox();
+            } catch (error) {
+                inboxList.replaceChildren();
+                const message = document.createElement("p");
+                message.className = "list-message error";
+                message.textContent = `Could not load inbox: ${error instanceof Error ? error.message : String(error)}`;
+                inboxList.append(message);
+            }
+        }
+
+        initializeMessages();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Create a listing for your item on CampusMarket.">
+    <title>Sell an Item — CampusMarket</title>
+    <style>
+        :root {
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+            --accent: #e94468;
+            --surface: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #f7f7fa;
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header {
+            height: 66px;
+            border-bottom: 1px solid #f0f0f2;
+            background: #fff;
+        }
+
+        .header-inner {
+            display: flex;
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #565862;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--purple);
+        }
+
+        .site-footer {
+            padding: 18px 24px;
+            border-top: 1px solid #e8e8ed;
+            background: #fff;
+            color: #777984;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .site-footer a {
+            color: #a247bf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .page-hero {
+            padding: 38px 24px;
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+        }
+
+        .page-hero-inner {
+            width: min(900px, 100%);
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: rgba(255, 255, 255, .82);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .page-hero h1 {
+            margin: 0;
+            font-size: clamp(30px, 4vw, 40px);
+            font-weight: 780;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .page-hero p {
+            max-width: 560px;
+            margin: 10px 0 0;
+            color: rgba(255, 255, 255, .9);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        main {
+            width: min(900px, calc(100% - 40px));
+            margin: 30px auto 64px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 270px;
+            align-items: start;
+            gap: 20px;
+        }
+
+        .form-card,
+        .tips-card,
+        .preview-card {
+            border: 1px solid #e9e9ee;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(27, 24, 40, .045);
+        }
+
+        .form-card {
+            padding: 26px;
+        }
+
+        .form-card h2 {
+            margin: 0 0 5px;
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: -.45px;
+        }
+
+        .form-intro {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .field {
+            margin-top: 20px;
+        }
+
+        .field:first-of-type {
+            margin-top: 0;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #30313a;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: #dc426b;
+        }
+
+        .text-input,
+        .price-input {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #dedfe6;
+            border-radius: 8px;
+            outline: 0;
+            background: #fff;
+            color: var(--ink);
+            font-size: 14px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .text-input {
+            padding: 0 13px;
+        }
+
+        .text-area {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px 13px;
+            border: 1px solid #dedfe6;
+            border-radius: 8px;
+            outline: 0;
+            color: var(--ink);
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .text-area:focus {
+            border-color: #b859d3;
+            box-shadow: 0 0 0 3px rgba(184, 89, 211, .12);
+        }
+
+        .text-input::placeholder {
+            color: #a0a1a9;
+        }
+
+        .text-input:focus,
+        .price-input:focus-within {
+            border-color: #b859d3;
+            box-shadow: 0 0 0 3px rgba(184, 89, 211, .12);
+        }
+
+        .price-input {
+            display: flex;
+            align-items: center;
+            padding: 0 13px;
+        }
+
+        .currency {
+            padding-right: 10px;
+            border-right: 1px solid #e5e5ea;
+            color: #585a64;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .price-input input {
+            width: 100%;
+            height: 100%;
+            padding: 0 0 0 11px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .field-hint {
+            margin: 7px 0 0;
+            color: #8a8b94;
+            font-size: 11px;
+        }
+
+        .upload-panel {
+            position: relative;
+            display: grid;
+            min-height: 218px;
+            place-items: center;
+            overflow: hidden;
+            border: 1.5px dashed #d8c6e2;
+            border-radius: 11px;
+            background: linear-gradient(145deg, #fff 20%, #fcf8ff);
+        }
+
+        .upload-prompt {
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .upload-icon {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            margin: 0 auto 13px;
+            border-radius: 15px;
+            background: #f7eafd;
+            color: #a94dc7;
+        }
+
+        .upload-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+
+        .upload-prompt strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .upload-prompt span {
+            color: #858691;
+            font-size: 12px;
+        }
+
+        .upload-prompt label,
+        .change-photo {
+            color: #a347c4;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            cursor: pointer;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
+        }
+
+        .file-input:focus-visible + .upload-prompt label {
+            outline: 2px solid #a347c4;
+            outline-offset: 3px;
+        }
+
+        .image-preview {
+            display: none;
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            background: #f7f7fa;
+        }
+
+        .upload-panel.has-image {
+            border-style: solid;
+            border-color: #e4d7eb;
+        }
+
+        .upload-panel.has-image .upload-prompt {
+            display: none;
+        }
+
+        .upload-panel.has-image .image-preview {
+            display: block;
+        }
+
+        .change-photo {
+            display: inline-block;
+            margin-top: 9px;
+            border: 0;
+            background: transparent;
+            font-size: 12px;
+        }
+
+        .form-message {
+            min-height: 18px;
+            margin: 8px 0 0;
+            color: #b42345;
+            font-size: 12px;
+        }
+
+        .submit-button {
+            display: inline-flex;
+            width: 100%;
+            min-height: 47px;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            box-shadow: 0 4px 11px rgba(222, 59, 96, .18);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 750;
+            transition: transform .18s, box-shadow .18s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 7px 16px rgba(222, 59, 96, .23);
+        }
+
+        .submit-button svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .tips-card {
+            padding: 21px;
+        }
+
+        .tips-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .tips-icon {
+            display: grid;
+            width: 29px;
+            height: 29px;
+            place-items: center;
+            border-radius: 9px;
+            background: #fff1e9;
+            color: #df743d;
+        }
+
+        .tips-icon svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .tips-card ul {
+            display: grid;
+            gap: 13px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .tips-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            color: #6f707a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .check {
+            display: grid;
+            width: 17px;
+            height: 17px;
+            flex: 0 0 auto;
+            place-items: center;
+            margin-top: 1px;
+            border-radius: 50%;
+            background: #f3e7f8;
+            color: #a44abf;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .preview-card {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 20px;
+        }
+
+        .preview-card.visible {
+            display: block;
+        }
+
+        .preview-card h2 {
+            margin: 0 0 14px;
+            font-size: 17px;
+        }
+
+        .preview-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .preview-content img {
+            width: 90px;
+            height: 90px;
+            flex: 0 0 auto;
+            border-radius: 9px;
+            background: #f3f3f6;
+            object-fit: cover;
+        }
+
+        .preview-name {
+            margin: 0 0 7px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .preview-price {
+            margin: 0;
+            color: #a347c4;
+            font-size: 16px;
+            font-weight: 780;
+        }
+
+        .preview-note {
+            margin: 14px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .auth-gate-card {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 28px;
+            border: 1px solid #e9e9ee;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 18px rgba(27, 24, 40, .045);
+            text-align: center;
+        }
+
+        .auth-gate-card h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+            letter-spacing: -.5px;
+        }
+
+        .auth-gate-card p {
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .auth-gate-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .auth-gate-actions a {
+            display: inline-flex;
+            min-height: 41px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 17px;
+            border: 1px solid #e5e2e8;
+            border-radius: 8px;
+            color: #a247bf;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-gate-actions a:first-child {
+            border-color: transparent;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            color: #fff;
+        }
+
+        @media (max-width: 720px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .tips-card {
+                grid-row: 2;
+            }
+
+            .preview-card {
+                grid-row: 3;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .site-header {
+                height: 60px;
+            }
+
+            .header-inner {
+                width: calc(100% - 32px);
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .page-hero {
+                padding: 30px 20px;
+            }
+
+            main {
+                width: calc(100% - 28px);
+                margin-top: 20px;
+            }
+
+            .form-card {
+                padding: 20px 17px;
+            }
+
+            .upload-panel {
+                min-height: 195px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="CampusMarket home">
+                <span class="brand-mark">CM</span>
+                <span>CampusMarket</span>
+            </a>
+            <a class="back-link" href="index.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5M11 18l-6-6 6-6"></path>
+                </svg>
+                Back to marketplace
+            </a>
+        </div>
+    </header>
+
+    <section class="page-hero" aria-labelledby="page-title">
+        <div class="page-hero-inner">
+            <p class="eyebrow">CampusMarket seller studio</p>
+            <h1 id="page-title">Sell an item</h1>
+            <p>Give something useful a second life. Add a clear name, fair price, and a photo to create your listing preview.</p>
+        </div>
+    </section>
+
+    <main id="auth-gate" hidden>
+        <section class="auth-gate-card" aria-labelledby="auth-gate-title">
+            <h2 id="auth-gate-title">Sign in to sell on CampusMarket</h2>
+            <p id="auth-gate-message">Create an account or log in to start a listing.</p>
+            <div class="auth-gate-actions" id="auth-gate-actions">
+                <a id="create-account-link" href="auth.html?mode=signup&amp;next=sell.html">Create account</a>
+                <a id="login-link" href="auth.html?mode=login&amp;next=sell.html">Log in</a>
+            </div>
+        </section>
+    </main>
+
+    <main id="listing-main" hidden>
+        <div class="layout">
+            <section class="form-card" aria-labelledby="form-title">
+                <h2 id="form-title">Item details</h2>
+                <p class="form-intro">Add the essentials and publish your item to the marketplace.</p>
+
+                <form id="listing-form">
+                    <div class="field">
+                        <label class="field-label" for="item-name">Name of item <span class="required">*</span></label>
+                        <input class="text-input" id="item-name" name="itemName" type="text" maxlength="80" placeholder="e.g. Calculus textbook, desk lamp..." required>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="item-price">Price <span class="required">*</span></label>
+                        <div class="price-input">
+                            <span class="currency" aria-hidden="true">₦</span>
+                            <input id="item-price" name="price" type="number" min="1" step="1" placeholder="Enter your price" aria-label="Price in Nigerian naira" required>
+                        </div>
+                        <p class="field-hint">Set a fair price in Nigerian naira.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="item-description">Item details</label>
+                        <textarea class="text-area" id="item-description" name="description" maxlength="1000" placeholder="Add condition, size, or other details shoppers should know (optional)"></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="bank-name">Bank name <span class="required">*</span></label>
+                        <input class="text-input" id="bank-name" name="bankName" type="text" maxlength="80" placeholder="e.g. Your bank name" required>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="account-number">Seller account number <span class="required">*</span></label>
+                        <input class="text-input" id="account-number" name="accountNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="10" pattern="[0-9]{10}" placeholder="Enter your 10-digit account number" aria-describedby="account-hint" required>
+                        <p class="field-hint" id="account-hint">Only the buyer and you can see these payment details in your private conversation.</p>
+                    </div>
+
+                    <div class="field">
+                        <span class="field-label">Picture of the item <span class="required">*</span></span>
+                        <div class="upload-panel" id="upload-panel">
+                            <img class="image-preview" id="image-preview" alt="Preview of your item">
+                            <div class="upload-prompt">
+                                <span class="upload-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                                        <circle cx="8.5" cy="9" r="1.5"></circle>
+                                        <path d="m21 15-5-5L5 20"></path>
+                                    </svg>
+                                </span>
+                                <strong>Show your item</strong>
+                                <span><label for="item-photo">Choose a photo</label> from your device</span>
+                                <p class="field-hint">JPG, PNG, or WebP · Up to 5 MB</p>
+                            </div>
+                        </div>
+                        <input class="file-input" id="item-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose a picture of your item" required>
+                        <label class="change-photo" id="change-photo" for="item-photo" hidden>Change photo</label>
+                        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+                    </div>
+
+                    <button class="submit-button" type="submit">
+                        Publish listing
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6"></path>
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <aside class="tips-card" aria-labelledby="tips-title">
+                <div class="tips-heading" id="tips-title">
+                    <span class="tips-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z"></path>
+                            <path d="M9 22h6M9 16h6"></path>
+                        </svg>
+                    </span>
+                    A great listing
+                </div>
+                <ul>
+                    <li><span class="check" aria-hidden="true">✓</span><span>Use a clear name so students can find your item.</span></li>
+                    <li><span class="check" aria-hidden="true">✓</span><span>Choose a fair price and double-check the amount.</span></li>
+                    <li><span class="check" aria-hidden="true">✓</span><span>Pick a bright, clear photo of the actual item.</span></li>
+                </ul>
+            </aside>
+
+            <section class="preview-card" id="preview-card" aria-labelledby="preview-title" aria-live="polite">
+                <h2 id="preview-title">Your listing preview</h2>
+                <div class="preview-content">
+                    <img id="preview-card-image" alt="">
+                    <div>
+                        <p class="preview-name" id="preview-card-name"></p>
+                        <p class="preview-price" id="preview-card-price"></p>
+                    </div>
+                </div>
+                <p class="preview-note" id="preview-note">Your listing will be visible to shoppers on CampusMarket.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer"><a href="about.html">About Campus Market</a></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const listingForm = document.getElementById("listing-form");
+        const photoInput = document.getElementById("item-photo");
+        const uploadPanel = document.getElementById("upload-panel");
+        const imagePreview = document.getElementById("image-preview");
+        const changePhoto = document.getElementById("change-photo");
+        const formMessage = document.getElementById("form-message");
+        const previewCard = document.getElementById("preview-card");
+        const campusAuth = window.CampusMarketAuth;
+        const authGate = document.getElementById("auth-gate");
+        const listingMain = document.getElementById("listing-main");
+        const authGateMessage = document.getElementById("auth-gate-message");
+        const authGateActions = document.getElementById("auth-gate-actions");
+        let selectedImageUrl = "";
+
+        async function checkListingAccess() {
+            if (!campusAuth.configured) {
+                authGateMessage.textContent = "Seller access is unavailable until Supabase is configured. Add your project URL and publishable key to auth-config.js.";
+                authGateActions.hidden = true;
+                authGate.hidden = false;
+                return;
+            }
+
+            try {
+                const { user, error } = await campusAuth.getUser();
+                if (error) {
+                    authGateMessage.textContent = `Could not check your account: ${error.message}`;
+                    authGateActions.hidden = true;
+                    authGate.hidden = false;
+                    return;
+                }
+
+                if (!user) {
+                    authGate.hidden = false;
+                    return;
+                }
+
+                listingMain.hidden = false;
+            } catch (error) {
+                authGateMessage.textContent = `Could not check your account: ${error instanceof Error ? error.message : String(error)}`;
+                authGateActions.hidden = true;
+                authGate.hidden = false;
+            }
+        }
+
+        checkListingAccess();
+
+        photoInput.addEventListener("change", () => {
+            const file = photoInput.files[0];
+            formMessage.textContent = "";
+
+            if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                photoInput.value = "";
+                formMessage.textContent = "Choose an image file to continue.";
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                photoInput.value = "";
+                formMessage.textContent = "That image is larger than 5 MB. Choose a smaller photo.";
+                return;
+            }
+
+            if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+            selectedImageUrl = URL.createObjectURL(file);
+            imagePreview.src = selectedImageUrl;
+            uploadPanel.classList.add("has-image");
+            changePhoto.hidden = false;
+        });
+
+        listingForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            if (!listingForm.reportValidity()) return;
+
+            const itemName = document.getElementById("item-name").value.trim();
+            const price = Number(document.getElementById("item-price").value);
+            const description = document.getElementById("item-description").value.trim();
+            const bankName = document.getElementById("bank-name").value.trim();
+            const accountNumber = document.getElementById("account-number").value.trim();
+            if (!itemName || !Number.isFinite(price) || price < 1 || !selectedImageUrl) {
+                formMessage.textContent = "Add an item name, a valid price, and a photo to publish your listing.";
+                return;
+            }
+            if (!bankName || !/^\d{10}$/.test(accountNumber)) {
+                formMessage.textContent = "Enter a bank name and a valid 10-digit account number.";
+                return;
+            }
+
+            const submitButton = listingForm.querySelector('button[type="submit"]');
+            const originalButtonText = submitButton.textContent.trim();
+            submitButton.disabled = true;
+            submitButton.textContent = "Publishing...";
+            formMessage.textContent = "";
+
+            try {
+                const { user, error: userError } = await campusAuth.getUser();
+                if (userError) throw userError;
+                if (!user) {
+                    window.location.assign(campusAuth.authUrl("signup", "sell.html"));
+                    return;
+                }
+
+                const imageFile = photoInput.files[0];
+                if (!imageFile || imageFile.size > 5 * 1024 * 1024 || !imageFile.type.startsWith("image/")) {
+                    formMessage.textContent = "Choose an image file smaller than 5 MB.";
+                    return;
+                }
+
+                const extensionByType = {
+                    "image/jpeg": "jpg",
+                    "image/png": "png",
+                    "image/webp": "webp"
+                };
+                const extension = extensionByType[imageFile.type];
+                if (!extension) {
+                    formMessage.textContent = "Choose a JPG, PNG, or WebP image.";
+                    return;
+                }
+
+                const imagePath = `${user.id}/${crypto.randomUUID()}.${extension}`;
+                const storage = campusAuth.client.storage.from("Campus Market");
+                const { error: uploadError } = await storage.upload(imagePath, imageFile, {
+                    cacheControl: "3600",
+                    contentType: imageFile.type,
+                    upsert: false
+                });
+                if (uploadError) throw uploadError;
+
+                const { data: listing, error: listingError } = await campusAuth.client
+                    .from("product_listings")
+                    .insert({
+                        seller_id: user.id,
+                        name: itemName,
+                        description,
+                        price,
+                        image_path: imagePath
+                    })
+                    .select("id")
+                    .single();
+
+                if (listingError) {
+                    const { error: cleanupError } = await storage.remove([imagePath]);
+                    if (cleanupError) {
+                        throw new Error(`Could not save your listing: ${listingError.message}. Also failed to remove the uploaded image: ${cleanupError.message}`);
+                    }
+                    throw listingError;
+                }
+
+                const { error: paymentError } = await campusAuth.client
+                    .from("listing_payment_details")
+                    .insert({
+                        listing_id: listing.id,
+                        seller_id: user.id,
+                        bank_name: bankName,
+                        account_number: accountNumber
+                    });
+
+                if (paymentError) {
+                    const { error: listingCleanupError } = await campusAuth.client
+                        .from("product_listings")
+                        .delete()
+                        .eq("id", listing.id);
+                    const { error: imageCleanupError } = await storage.remove([imagePath]);
+                    const cleanupErrors = [listingCleanupError, imageCleanupError].filter(Boolean).map(error => error.message);
+                    if (cleanupErrors.length) {
+                        throw new Error(`Could not save your payment details: ${paymentError.message}. Cleanup also failed: ${cleanupErrors.join("; ")}`);
+                    }
+                    throw paymentError;
+                }
+
+                document.getElementById("preview-card-name").textContent = itemName;
+                document.getElementById("preview-card-price").textContent = `₦${price.toLocaleString("en-NG")}`;
+                document.getElementById("preview-card-image").src = selectedImageUrl;
+                document.getElementById("preview-note").textContent = `Listing published successfully (ID: ${listing.id}). Shoppers can now find it on the marketplace. Your payment details are only shared inside a private conversation.`;
+                previewCard.classList.add("visible");
+                formMessage.textContent = "Your item is live in the marketplace.";
+                previewCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch (error) {
+                formMessage.textContent = `Could not publish listing: ${error instanceof Error ? error.message : String(error)}`;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        });
+    </script>
+</body>
+
+</html>

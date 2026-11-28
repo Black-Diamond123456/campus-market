@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Browse and search items listed by students on CampusMarket.">
+    <title>Shop — CampusMarket</title>
+    <style>
+        :root {
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #f8f8fb;
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 3;
+            top: 0;
+            height: 66px;
+            border-bottom: 1px solid #f0f0f2;
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            display: flex;
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-links a {
+            color: #565862;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .header-links a:hover {
+            color: var(--purple);
+        }
+
+        .account-button {
+            display: inline-flex;
+            min-height: 36px;
+            align-items: center;
+            padding: 0 15px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            box-shadow: 0 3px 8px rgba(222, 59, 96, .16);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+        }
+
+        .hero-inner {
+            width: min(1000px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 43px 0 40px;
+        }
+
+        .welcome {
+            margin: 0 0 9px;
+            color: rgba(255, 255, 255, .9);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(32px, 5vw, 46px);
+            font-weight: 780;
+            letter-spacing: -1.9px;
+        }
+
+        .hero-copy {
+            max-width: 580px;
+            margin: 10px 0 23px;
+            color: rgba(255, 255, 255, .9);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .search-box {
+            display: flex;
+            width: min(620px, 100%);
+            height: 50px;
+            align-items: center;
+            gap: 11px;
+            padding: 0 15px;
+            border: 1px solid rgba(255, 255, 255, .82);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 7px 20px rgba(85, 32, 83, .14);
+            color: #858791;
+        }
+
+        .search-box svg {
+            width: 19px;
+            height: 19px;
+            flex: 0 0 auto;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .search-box input {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: #9597a0;
+        }
+
+        main {
+            width: min(1120px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 31px 0 62px;
+        }
+
+        .section-heading {
+            display: flex;
+            min-height: 34px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 760;
+            letter-spacing: -.45px;
+        }
+
+        .results-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .product-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e7e7eb;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(24, 24, 34, .05);
+            transition: transform .2s, box-shadow .2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover,
+        .product-card:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(24, 24, 34, .11);
+            outline: 2px solid #c474d7;
+            outline-offset: 2px;
+        }
+
+        .product-image {
+            overflow: hidden;
+            aspect-ratio: 1 / .82;
+            background: #f0eff3;
+        }
+
+        .product-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 13px;
+        }
+
+        .product-name {
+            display: -webkit-box;
+            min-height: 40px;
+            margin: 0 0 9px;
+            overflow: hidden;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.45;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+
+        .product-price {
+            margin: 0;
+            color: #252630;
+            font-size: 18px;
+            font-weight: 780;
+            letter-spacing: -.5px;
+        }
+
+        .product-date {
+            margin: 9px 0 0;
+            color: #858791;
+            font-size: 11px;
+        }
+
+        .state-message {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 38px 20px;
+            border: 1px dashed #dedee4;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .state-message.visible {
+            display: block;
+        }
+
+        .state-message.error {
+            border-color: #f3c6ce;
+            background: #fff8f8;
+            color: #9c263c;
+        }
+
+        .header-links .inbox-link {
+            display: grid;
+            width: 30px;
+            height: 34px;
+            place-items: center;
+        }
+
+        .inbox-link svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        dialog {
+            width: min(480px, calc(100% - 28px));
+            max-height: min(88vh, 760px);
+            overflow-y: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 20px 70px rgba(20, 18, 30, .25);
+        }
+
+        dialog::backdrop {
+            background: rgba(22, 18, 31, .5);
+            backdrop-filter: blur(3px);
+        }
+
+        .detail-image {
+            display: block;
+            width: 100%;
+            max-height: 340px;
+            aspect-ratio: 1.4 / 1;
+            background: #f2f1f5;
+            object-fit: cover;
+        }
+
+        .detail-content {
+            padding: 20px;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .detail-header h2 {
+            margin: 0;
+            font-size: 21px;
+            line-height: 1.3;
+        }
+
+        .dialog-close {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 auto;
+            border: 0;
+            border-radius: 50%;
+            background: #f2f1f5;
+            color: #4a4b52;
+            font-size: 21px;
+        }
+
+        .detail-price {
+            margin: 12px 0 4px;
+            color: #a247bf;
+            font-size: 23px;
+            font-weight: 780;
+        }
+
+        .detail-date {
+            margin: 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .detail-description {
+            margin: 17px 0 0;
+            color: #4f505a;
+            font-size: 13px;
+            line-height: 1.65;
+            white-space: pre-wrap;
+        }
+
+        .detail-note {
+            margin: 15px 0 0;
+            padding: 11px 12px;
+            border-radius: 8px;
+            background: #faf4fc;
+            color: #6f5b77;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .message-seller-button {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 18px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .message-seller-button:disabled {
+            cursor: not-allowed;
+            opacity: .65;
+        }
+
+        @media (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 620px) {
+            .site-header {
+                height: 60px;
+            }
+
+            .header-inner,
+            .hero-inner,
+            main {
+                width: calc(100% - 32px);
+            }
+
+            .header-links {
+                gap: 11px;
+            }
+
+            .header-links a {
+                font-size: 12px;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .hero-inner {
+                padding: 34px 0 32px;
+            }
+
+            main {
+                padding-top: 24px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .product-info {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 370px) {
+            .header-links {
+                gap: 8px;
+            }
+
+            .header-links a {
+                font-size: 11px;
+            }
+
+            .account-button {
+                min-height: 33px;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="CampusMarket home">
+                <span class="brand-mark">CM</span>
+                <span>CampusMarket</span>
+            </a>
+            <nav class="header-links" aria-label="Main navigation">
+                <a href="sell.html">Sell an item</a>
+                <a href="about.html">About us</a>
+                <a class="inbox-link" href="messages.html" aria-label="Inbox">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h16v14H4z"></path>
+                        <path d="M4 7l8 6 8-6M4 15h4l1.5 2h5L16 15h4"></path>
+                    </svg>
+                </a>
+                <button class="account-button" id="account-button" type="button">Sign In</button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+        <div class="hero-inner">
+            <p class="welcome" id="welcome-user" hidden></p>
+            <h1 id="page-title">Start shopping</h1>
+            <p class="hero-copy">Find great deals from students on your campus. Search current listings by item name.</p>
+            <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+                <input id="product-search" type="search" placeholder="Search products..." aria-label="Search products">
+            </label>
+        </div>
+    </section>
+
+    <main>
+        <div class="section-heading">
+            <h2>Items for sale</h2>
+            <span class="results-count" id="results-count" aria-live="polite"></span>
+        </div>
+        <section class="product-grid" id="product-grid" aria-label="Products for sale">
+            <p class="state-message visible" id="state-message" role="status" aria-live="polite">Loading items for sale…</p>
+        </section>
+    </main>
+
+    <dialog id="item-dialog" aria-labelledby="detail-name">
+        <img class="detail-image" id="detail-image" alt="">
+        <div class="detail-content">
+            <div class="detail-header">
+                <h2 id="detail-name"></h2>
+                <button class="dialog-close" id="detail-close" type="button" aria-label="Close item details">&times;</button>
+            </div>
+            <p class="detail-price" id="detail-price"></p>
+            <p class="detail-date" id="detail-date"></p>
+            <p class="detail-description" id="detail-description"></p>
+            <p class="detail-note" id="detail-note">Seller payment details are only shared in a private conversation. Always check your payment with your bank.</p>
+            <button class="message-seller-button" id="message-seller-button" type="button">Message seller</button>
+        </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const campusAuth = window.CampusMarketAuth;
+        const searchInput = document.getElementById("product-search");
+        const productGrid = document.getElementById("product-grid");
+        const stateMessage = document.getElementById("state-message");
+        const resultsCount = document.getElementById("results-count");
+        const welcomeUser = document.getElementById("welcome-user");
+        const accountButton = document.getElementById("account-button");
+        const itemDialog = document.getElementById("item-dialog");
+        const messageSellerButton = document.getElementById("message-seller-button");
+        const listingRecords = [];
+        let selectedListing = null;
+        const priceFormatter = new Intl.NumberFormat("en-NG", {
+            style: "currency",
+            currency: "NGN",
+            maximumFractionDigits: 0
+        });
+
+        function setMessage(message, isError) {
+            stateMessage.textContent = message;
+            stateMessage.className = `state-message visible${isError ? " error" : ""}`;
+        }
+
+        function updateWelcome(user) {
+            const username = user ? campusAuth.displayNameForUser(user) : "";
+            welcomeUser.textContent = username ? `Welcome, ${username}` : "";
+            welcomeUser.hidden = !username;
+            accountButton.textContent = user ? "Sign Out" : "Sign In";
+        }
+
+        async function updateAccount() {
+            const { user, error } = await campusAuth.getUser();
+            if (error) {
+                console.error("Could not load the current account:", error);
+                return { user: null, error };
+            }
+            currentUserId = user ? user.id : null;
+            updateWelcome(user);
+            return { user, error: null };
+        }
+
+        function createProductCard(listing) {
+            const card = document.createElement("article");
+            card.className = "product-card";
+            card.tabIndex = 0;
+            card.setAttribute("role", "button");
+            card.setAttribute("aria-label", `View ${listing.name} details`);
+            card.dataset.listingId = listing.id;
+
+            const imageWrap = document.createElement("div");
+            imageWrap.className = "product-image";
+
+            const image = document.createElement("img");
+            image.src = campusAuth.client.storage.from("Campus Market").getPublicUrl(listing.image_path).data.publicUrl;
+            image.alt = listing.name;
+            image.loading = "lazy";
+            imageWrap.append(image);
+
+            const info = document.createElement("div");
+            info.className = "product-info";
+
+            const name = document.createElement("h3");
+            name.className = "product-name";
+            name.textContent = listing.name;
+
+            const price = document.createElement("p");
+            price.className = "product-price";
+            price.textContent = priceFormatter.format(Number(listing.price));
+
+            const date = document.createElement("p");
+            date.className = "product-date";
+            const createdAt = new Date(listing.created_at);
+            date.textContent = Number.isNaN(createdAt.getTime())
+                ? "Recently listed"
+                : `Listed ${createdAt.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })}`;
+
+            info.append(name, price, date);
+            card.append(imageWrap, info);
+            return card;
+        }
+
+        function openListingDetails(listing) {
+            selectedListing = listing;
+            const imageUrl = campusAuth.client.storage.from("Campus Market").getPublicUrl(listing.image_path).data.publicUrl;
+            document.getElementById("detail-image").src = imageUrl;
+            document.getElementById("detail-image").alt = listing.name;
+            document.getElementById("detail-name").textContent = listing.name;
+            document.getElementById("detail-price").textContent = priceFormatter.format(Number(listing.price));
+
+            const createdAt = new Date(listing.created_at);
+            document.getElementById("detail-date").textContent = Number.isNaN(createdAt.getTime())
+                ? "Recently listed"
+                : `Listed ${createdAt.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })}`;
+            document.getElementById("detail-description").textContent = listing.description || "No additional details were provided for this item.";
+
+            const isSeller = listing.seller_id === currentUserId;
+            document.getElementById("detail-note").textContent = "Seller payment details are only shared in a private conversation. Always check your payment with your bank.";
+            messageSellerButton.disabled = Boolean(isSeller);
+            messageSellerButton.textContent = isSeller ? "This is your listing" : "Message seller";
+            itemDialog.showModal();
+        }
+
+        let currentUserId = null;
+
+        function renderListings() {
+            const query = searchInput.value.trim().toLocaleLowerCase();
+            const matches = listingRecords.filter(listing => listing.name.toLocaleLowerCase().includes(query));
+            productGrid.replaceChildren();
+
+            if (matches.length === 0) {
+                setMessage(query ? "No listings match that search. Try another item name." : "No items have been listed yet. Check back soon!", false);
+                resultsCount.textContent = query ? "0 results" : "0 items";
+                return;
+            }
+
+            stateMessage.className = "state-message";
+            productGrid.append(...matches.map(createProductCard));
+            resultsCount.textContent = query
+                ? `${matches.length} ${matches.length === 1 ? "result" : "results"}`
+                : `${matches.length} ${matches.length === 1 ? "item" : "items"}`;
+        }
+
+        async function loadListings() {
+            if (!campusAuth.configured) {
+                setMessage("Marketplace listings need Supabase. Configure auth-config.js and run the listings setup SQL before loading products.", true);
+                return;
+            }
+
+            try {
+                const pageSize = 1000;
+                for (let offset = 0; ; offset += pageSize) {
+                    const { data, error } = await campusAuth.client
+                        .from("product_listings")
+                        .select("id, seller_id, name, description, price, image_path, created_at")
+                        .eq("status", "active")
+                        .order("created_at", { ascending: false })
+                        .range(offset, offset + pageSize - 1);
+
+                    if (error) throw error;
+                    listingRecords.push(...data);
+                    if (data.length < pageSize) break;
+                }
+
+                renderListings();
+            } catch (error) {
+                console.error("Could not load marketplace listings:", error);
+                setMessage(`Could not load products: ${error instanceof Error ? error.message : String(error)}`, true);
+            }
+        }
+
+        searchInput.value = new URLSearchParams(window.location.search).get("q") || "";
+        searchInput.addEventListener("input", renderListings);
+
+        productGrid.addEventListener("click", event => {
+            const card = event.target.closest(".product-card");
+            if (!card) return;
+            const listing = listingRecords.find(item => item.id === card.dataset.listingId);
+            if (listing) openListingDetails(listing);
+        });
+
+        productGrid.addEventListener("keydown", event => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            const card = event.target.closest(".product-card");
+            if (!card) return;
+            event.preventDefault();
+            const listing = listingRecords.find(item => item.id === card.dataset.listingId);
+            if (listing) openListingDetails(listing);
+        });
+
+        document.getElementById("detail-close").addEventListener("click", () => itemDialog.close());
+        itemDialog.addEventListener("click", event => {
+            if (event.target === itemDialog) itemDialog.close();
+        });
+
+        messageSellerButton.addEventListener("click", async () => {
+            if (!selectedListing) return;
+            try {
+                const { user, error: userError } = await campusAuth.getUser();
+                if (userError) throw userError;
+                if (!user) {
+                    window.location.assign(campusAuth.authUrl("signup", "shop.html"));
+                    return;
+                }
+                if (user.id === selectedListing.seller_id) return;
+
+                messageSellerButton.disabled = true;
+                messageSellerButton.textContent = "Opening conversation...";
+                const { data, error } = await campusAuth.client
+                    .from("listing_conversations")
+                    .insert({
+                        listing_id: selectedListing.id,
+                        buyer_id: user.id,
+                        seller_id: selectedListing.seller_id
+                    })
+                    .select("id")
+                    .single();
+
+                let conversationId;
+                if (error && error.code === "23505") {
+                    const existing = await campusAuth.client
+                        .from("listing_conversations")
+                        .select("id")
+                        .eq("listing_id", selectedListing.id)
+                        .eq("buyer_id", user.id)
+                        .single();
+                    if (existing.error) throw existing.error;
+                    conversationId = existing.data.id;
+                } else if (error) {
+                    throw error;
+                } else {
+                    conversationId = data.id;
+                }
+
+                window.location.assign(`messages.html?conversation=${encodeURIComponent(conversationId)}`);
+            } catch (error) {
+                document.getElementById("detail-note").textContent = `Could not start conversation: ${error instanceof Error ? error.message : String(error)}`;
+            } finally {
+                messageSellerButton.disabled = false;
+                if (selectedListing && currentUserId === selectedListing.seller_id) {
+                    messageSellerButton.textContent = "This is your listing";
+                    messageSellerButton.disabled = true;
+                } else {
+                    messageSellerButton.textContent = "Message seller";
+                }
+            }
+        });
+
+        loadListings();
+        updateAccount().then(({ user }) => {
+            currentUserId = user ? user.id : null;
+        }).catch(error => console.error("Could not load account:", error));
+
+        if (campusAuth.client) {
+            campusAuth.client.auth.onAuthStateChange((_event, session) => {
+                currentUserId = session ? session.user.id : null;
+                updateWelcome(session ? session.user : null);
+            });
+        }
+
+        accountButton.addEventListener("click", async () => {
+            try {
+                const { user, error } = await campusAuth.getUser();
+                if (error) throw error;
+
+                if (!user) {
+                    window.location.assign(campusAuth.authUrl("login", "shop.html"));
+                    return;
+                }
+
+                const { error: signOutError } = await campusAuth.client.auth.signOut();
+                if (signOutError) throw signOutError;
+                updateWelcome(null);
+            } catch (error) {
+                setMessage(`Could not update your account: ${error instanceof Error ? error.message : String(error)}`, true);
+            }
+        });
+    </script>
+</body>
+
+</html>

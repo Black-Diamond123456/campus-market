@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Sign in or create a CampusMarket account.">
+    <title>Sign in or Sign up — CampusMarket</title>
+    <style>
+        :root {
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #fff7f1 0%, #fbf7fc 48%, #f8f2fb 100%);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site-header {
+            height: 66px;
+            border-bottom: 1px solid #f0f0f2;
+            background: rgba(255, 255, 255, .92);
+        }
+
+        .header-inner {
+            display: flex;
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        main {
+            display: grid;
+            min-height: calc(100vh - 66px);
+            place-items: center;
+            padding: 36px 18px;
+        }
+
+        .auth-card {
+            width: min(440px, 100%);
+            padding: 34px;
+            border: 1px solid rgba(232, 232, 237, .9);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(67, 41, 79, .1);
+        }
+
+        .auth-mark {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            place-items: center;
+            margin-bottom: 22px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #fff0e5, #f8e9fb);
+            color: #c353a9;
+        }
+
+        .auth-mark svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 27px;
+            font-weight: 780;
+            letter-spacing: -.9px;
+        }
+
+        .intro {
+            margin: 9px 0 23px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 22px;
+            padding: 4px;
+            border-radius: 9px;
+            background: #f5f4f7;
+        }
+
+        .tab {
+            min-height: 38px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #696a74;
+            font-size: 13px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .tab[aria-selected="true"] {
+            background: #fff;
+            box-shadow: 0 1px 5px rgba(26, 22, 38, .1);
+            color: #a247bf;
+        }
+
+        .field {
+            margin-top: 16px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #30313a;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .field input {
+            width: 100%;
+            height: 45px;
+            padding: 0 12px;
+            border: 1px solid #dedfe6;
+            border-radius: 8px;
+            outline: 0;
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .field input:focus {
+            border-color: #b859d3;
+            box-shadow: 0 0 0 3px rgba(184, 89, 211, .12);
+        }
+
+        .primary-button {
+            width: 100%;
+            min-height: 45px;
+            margin-top: 21px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            box-shadow: 0 4px 11px rgba(222, 59, 96, .18);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+
+        .primary-button:disabled {
+            cursor: wait;
+            opacity: .7;
+        }
+
+        .status {
+            display: none;
+            margin: 16px 0 0;
+            padding: 11px 12px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .status.visible {
+            display: block;
+        }
+
+        .status.error {
+            border-color: #f3c6ce;
+            background: #fff4f5;
+            color: #9c263c;
+        }
+
+        .status.success {
+            border-color: #ccebdc;
+            background: #f1fbf5;
+            color: #246340;
+        }
+
+        .footnote {
+            margin: 18px 0 0;
+            color: #898a93;
+            font-size: 11px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .footnote a {
+            color: #a247bf;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        @media (max-width: 480px) {
+            .header-inner {
+                width: calc(100% - 32px);
+            }
+
+            .auth-card {
+                padding: 26px 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="CampusMarket home">
+                <span class="brand-mark">CM</span>
+                <span>CampusMarket</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-card" aria-labelledby="auth-title">
+            <span class="auth-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                    <path d="m4 7 8 6 8-6"></path>
+                </svg>
+            </span>
+            <h1 id="auth-title">Create your account</h1>
+            <p class="intro" id="auth-intro">Create an account with your email and password, then sign in right away.</p>
+
+            <div class="tabs" role="tablist" aria-label="Account options">
+                <button class="tab" id="signup-tab" type="button" role="tab" aria-selected="true">Sign up</button>
+                <button class="tab" id="login-tab" type="button" role="tab" aria-selected="false">Log in</button>
+            </div>
+
+            <form id="auth-form">
+                <div class="field" id="name-field">
+                    <label for="display-name">Name</label>
+                    <input id="display-name" name="displayName" type="text" autocomplete="name" maxlength="80" placeholder="How should we identify you?" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="you@university.edu" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                </div>
+                <button class="primary-button" id="submit-button" type="submit">Create account</button>
+            </form>
+
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <p class="footnote">By continuing, you agree to use CampusMarket respectfully. <a href="about.html">About us</a> · <a href="index.html">Back to marketplace</a></p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const auth = window.CampusMarketAuth;
+        const params = new URLSearchParams(window.location.search);
+        const allowedNext = ["sell.html", "shop.html", "messages.html", "index.html"].includes(params.get("next")) ? params.get("next") : "index.html";
+        const form = document.getElementById("auth-form");
+        const nameField = document.getElementById("name-field");
+        const displayNameInput = document.getElementById("display-name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const title = document.getElementById("auth-title");
+        const intro = document.getElementById("auth-intro");
+        const submitButton = document.getElementById("submit-button");
+        const status = document.getElementById("status");
+        const signupTab = document.getElementById("signup-tab");
+        const loginTab = document.getElementById("login-tab");
+        let mode = params.get("mode") === "login" ? "login" : "signup";
+
+        function setStatus(message, kind) {
+            status.textContent = message;
+            status.className = `status visible ${kind}`;
+        }
+
+        function setMode(nextMode) {
+            mode = nextMode;
+            const isSignup = mode === "signup";
+            title.textContent = isSignup ? "Create your account" : "Welcome back";
+            intro.textContent = isSignup
+                ? "Create an account with your email and password, then sign in right away."
+                : "Log in with your email and password to continue to the marketplace.";
+            submitButton.textContent = isSignup ? "Create account" : "Log in";
+            passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
+            nameField.hidden = !isSignup;
+            displayNameInput.required = isSignup;
+            signupTab.setAttribute("aria-selected", String(isSignup));
+            loginTab.setAttribute("aria-selected", String(!isSignup));
+            status.className = "status";
+        }
+
+        signupTab.addEventListener("click", () => setMode("signup"));
+        loginTab.addEventListener("click", () => setMode("login"));
+        setMode(mode);
+
+        async function initializeAuthPage() {
+            if (!auth.configured) {
+                setStatus("Sign-in is unavailable until Supabase is configured. Add your project URL and publishable key in auth-config.js, then reload this page.", "error");
+                submitButton.disabled = true;
+                return;
+            }
+
+            try {
+                const { data, error } = await auth.client.auth.getSession();
+                if (error) {
+                    setStatus(`Could not check your account: ${error.message}`, "error");
+                    return;
+                }
+
+                if (data.session) {
+                    window.location.replace(allowedNext);
+                }
+            } catch (error) {
+                setStatus(`Could not check your account: ${error instanceof Error ? error.message : String(error)}`, "error");
+            }
+        }
+
+        initializeAuthPage();
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            status.className = "status";
+
+            if (!auth.configured) {
+                setStatus("Sign-in is unavailable until Supabase is configured. Add your project URL and publishable key in auth-config.js.", "error");
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = mode === "signup" ? "Creating account..." : "Logging in...";
+
+            try {
+                if (mode === "signup") {
+                    const { data, error } = await auth.client.auth.signUp({
+                        email: emailInput.value.trim(),
+                        password: passwordInput.value,
+                        options: {
+                            data: {
+                                display_name: displayNameInput.value.trim()
+                            }
+                        }
+                    });
+                    if (error) {
+                        setStatus(error.message, "error");
+                        return;
+                    }
+                    if (data.session) {
+                        setStatus("Your account is ready. Taking you to the marketplace...", "success");
+                        window.location.replace(allowedNext);
+                        return;
+                    }
+                    setStatus("Supabase did not start a session. Turn off email confirmations in Supabase, or log in if you already have an account.", "error");
+                    return;
+                }
+
+                const { data, error } = await auth.client.auth.signInWithPassword({
+                    email: emailInput.value.trim(),
+                    password: passwordInput.value
+                });
+                if (error) {
+                    const message = error.code === "email_not_confirmed"
+                        ? "Email confirmation is still enabled in Supabase. Turn it off to allow direct sign-in."
+                        : error.message;
+                    setStatus(message, "error");
+                    return;
+                }
+                window.location.replace(allowedNext);
+            } catch (error) {
+                setStatus(`Authentication request failed: ${error instanceof Error ? error.message : String(error)}`, "error");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = mode === "signup" ? "Create account" : "Log in";
+            }
+        });
+
+    </script>
+</body>
+
+</html>

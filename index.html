@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Find great deals on student essentials at CampusMarket, your campus marketplace.">
+    <title>CampusMarket — Your Campus Marketplace</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+            --accent: #ee465e;
+            --surface: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #fff;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .site-header {
+            position: sticky;
+            z-index: 5;
+            top: 0;
+            display: flex;
+            height: 66px;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f2;
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(12px);
+        }
+
+        .header-inner {
+            display: grid;
+            width: min(1200px, calc(100% - 48px));
+            grid-template-columns: 220px minmax(200px, 1fr) 220px;
+            align-items: center;
+            gap: 28px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            width: fit-content;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .search-box {
+            display: flex;
+            height: 40px;
+            align-items: center;
+            gap: 10px;
+            padding: 0 12px;
+            border: 1px solid #e6e6ea;
+            border-radius: 8px;
+            background: #fff;
+            color: #858791;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #b859d3;
+            box-shadow: 0 0 0 3px rgba(184, 89, 211, .12);
+        }
+
+        .search-box svg {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            color: var(--ink);
+            font-size: 13px;
+        }
+
+        .search-box input::placeholder {
+            color: #9597a0;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-button {
+            position: relative;
+            display: grid;
+            width: 28px;
+            height: 34px;
+            place-items: center;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #272a32;
+            text-decoration: none;
+        }
+
+        .icon-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .count-badge {
+            position: absolute;
+            top: -1px;
+            right: -5px;
+            display: grid;
+            min-width: 16px;
+            height: 16px;
+            place-items: center;
+            padding: 0 4px;
+            border: 2px solid #fff;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 750;
+        }
+
+        .sign-in {
+            display: inline-flex;
+            min-height: 36px;
+            align-items: center;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            box-shadow: 0 3px 8px rgba(222, 59, 96, .16);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .hero {
+            overflow: hidden;
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+        }
+
+        .hero-inner {
+            display: grid;
+            width: min(1100px, calc(100% - 64px));
+            min-height: 405px;
+            grid-template-columns: 1fr 1.06fr;
+            align-items: center;
+            gap: 48px;
+            margin: 0 auto;
+            padding: 48px 0;
+        }
+
+        .hero-copy h1 {
+            max-width: 490px;
+            margin: 0;
+            font-size: clamp(40px, 5vw, 55px);
+            font-weight: 780;
+            letter-spacing: -2.7px;
+            line-height: 1.03;
+        }
+
+        .welcome-user {
+            margin: 0 0 10px;
+            color: rgba(255, 255, 255, .9);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .hero-copy p {
+            max-width: 490px;
+            margin: 18px 0 23px;
+            color: rgba(255, 255, 255, .88);
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-button {
+            display: inline-flex;
+            min-width: 150px;
+            min-height: 43px;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            padding: 0 18px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 6px;
+            background: #fff;
+            color: #23242a;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform .18s, box-shadow .18s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(56, 20, 54, .16);
+        }
+
+        .hero-button.secondary {
+            background: rgba(255, 255, 255, .13);
+            color: white;
+        }
+
+        .hero-button svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .stat-card {
+            min-height: 142px;
+            padding: 22px 24px;
+            border: 1px solid rgba(255, 255, 255, .58);
+            border-radius: 13px;
+            background: rgba(255, 255, 255, .95);
+            box-shadow: 0 10px 24px rgba(82, 29, 86, .12);
+            color: var(--ink);
+        }
+
+        .stat-card.wide {
+            min-height: 126px;
+            grid-column: 1 / -1;
+        }
+
+        .stat-icon {
+            display: block;
+            width: 23px;
+            height: 23px;
+            margin-bottom: 9px;
+            color: #db8336;
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            color: #a353bd;
+        }
+
+        .stat-card.wide .stat-icon {
+            color: #c34280;
+        }
+
+        .stat-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.9;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 23px;
+            font-weight: 760;
+            letter-spacing: -.6px;
+            line-height: 1.15;
+        }
+
+        .stat-card p {
+            margin: 5px 0 0;
+            color: #777984;
+            font-size: 12px;
+        }
+
+        .products-section {
+            width: min(1100px, calc(100% - 64px));
+            margin: 0 auto;
+            padding: 30px 0 58px;
+        }
+
+        .section-heading {
+            display: flex;
+            min-height: 32px;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.35px;
+        }
+
+        .results-count {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .product-card {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e7e7eb;
+            border-radius: 11px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(24, 24, 34, .06);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(24, 24, 34, .12);
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background: #f0eff3;
+        }
+
+        .product-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .35s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.045);
+        }
+
+        .labels {
+            position: absolute;
+            top: 8px;
+            left: 7px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .label {
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #b848ce;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .label.discount {
+            background: #ee4b59;
+        }
+
+        .label.condition {
+            background: #b94bd0;
+        }
+
+        .views {
+            position: absolute;
+            right: 7px;
+            bottom: 7px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 7px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .94);
+            color: #34353c;
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .views svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .product-info {
+            padding: 10px 10px 11px;
+        }
+
+        .product-info h3 {
+            min-height: 32px;
+            margin: 0 0 5px;
+            overflow: hidden;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-overflow: ellipsis;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 9px;
+            color: #777984;
+            font-size: 10px;
+        }
+
+        .star {
+            color: #edbe39;
+            font-size: 12px;
+        }
+
+        .prices {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 9px;
+        }
+
+        .price {
+            white-space: nowrap;
+            font-size: 15px;
+            font-weight: 780;
+            letter-spacing: -.5px;
+        }
+
+        .old-price {
+            color: #92949c;
+            font-size: 10px;
+            text-decoration: line-through;
+        }
+
+        .product-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            color: #82848d;
+            font-size: 10px;
+        }
+
+        .listed-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .listed-time svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .category {
+            max-width: 100%;
+            overflow: hidden;
+            padding: 4px 7px;
+            border: 1px solid #e6e6e9;
+            border-radius: 6px;
+            color: #303139;
+            font-size: 9px;
+            font-weight: 650;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            display: none;
+            padding: 48px 16px;
+            border: 1px dashed #dedee4;
+            border-radius: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .toast {
+            position: fixed;
+            z-index: 10;
+            right: 20px;
+            bottom: 20px;
+            max-width: calc(100% - 40px);
+            padding: 12px 16px;
+            transform: translateY(12px);
+            border-radius: 9px;
+            background: #20212a;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+            color: #fff;
+            font-size: 13px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s, transform .2s;
+        }
+
+        .toast.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .site-footer {
+            padding: 18px 24px;
+            border-top: 1px solid #e8e8ed;
+            background: #fff;
+            color: #777984;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .site-footer a {
+            color: #a247bf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 900px) {
+            .header-inner {
+                grid-template-columns: 190px minmax(160px, 1fr) 190px;
+                gap: 16px;
+            }
+
+            .hero-inner,
+            .products-section {
+                width: min(760px, calc(100% - 48px));
+            }
+
+            .hero-inner {
+                min-height: 360px;
+                gap: 28px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .product-info h3 {
+                min-height: auto;
+                font-size: 13px;
+            }
+
+            .price {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .site-header {
+                height: auto;
+                min-height: 62px;
+                padding: 10px 0;
+            }
+
+            .header-inner {
+                width: calc(100% - 32px);
+                grid-template-columns: 1fr auto;
+                gap: 10px 12px;
+            }
+
+            .brand {
+                font-size: 16px;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            .search-box {
+                height: 38px;
+                grid-column: 1 / -1;
+                grid-row: 2;
+            }
+
+            .sign-in {
+                min-height: 34px;
+                padding: 0 12px;
+            }
+
+            .hero-inner {
+                width: calc(100% - 40px);
+                min-height: 0;
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding: 47px 0 38px;
+            }
+
+            .hero-copy h1 {
+                max-width: 430px;
+                font-size: clamp(40px, 11vw, 52px);
+                letter-spacing: -2px;
+            }
+
+            .hero-copy p {
+                margin: 14px 0 20px;
+                font-size: 15px;
+            }
+
+            .hero-stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                min-height: 125px;
+                padding: 18px;
+            }
+
+            .stat-card.wide {
+                min-height: 112px;
+            }
+
+            .products-section {
+                width: calc(100% - 32px);
+                padding-top: 25px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .product-info {
+                padding: 9px;
+            }
+
+            .product-info h3 {
+                min-height: 36px;
+                font-size: 12px;
+            }
+
+            .prices {
+                gap: 5px;
+            }
+
+            .price {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .header-actions {
+                gap: 7px;
+            }
+
+            .icon-button {
+                width: 25px;
+            }
+
+            .hero-inner {
+                width: calc(100% - 32px);
+            }
+
+            .hero-button {
+                min-width: 0;
+                flex: 1;
+                gap: 8px;
+                padding: 0 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#" aria-label="CampusMarket home">
+                <span class="brand-mark">CM</span>
+                <span>CampusMarket</span>
+            </a>
+
+            <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                    <path d="m16 16 4.5 4.5"></path>
+                </svg>
+                <input id="product-search" type="search" placeholder="Search products, categories..." aria-label="Search products and categories">
+            </label>
+
+            <div class="header-actions">
+                <button class="icon-button" id="favorites-button" type="button" aria-label="View saved favorites">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.8 8.8c0 4.1-8.8 10-8.8 10s-8.8-5.9-8.8-10a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"></path>
+                    </svg>
+                    <span class="count-badge" id="favorites-count" hidden>0</span>
+                </button>
+                <button class="icon-button" id="cart-button" type="button" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.6L21 8H6"></path>
+                        <circle cx="10" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                    </svg>
+                    <span class="count-badge" id="cart-count" hidden>0</span>
+                </button>
+                <a class="icon-button" href="messages.html" aria-label="Inbox">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5h16v14H4z"></path>
+                        <path d="M4 7l8 6 8-6M4 15h4l1.5 2h5L16 15h4"></path>
+                    </svg>
+                </a>
+                <a class="icon-button" href="sell.html" aria-label="Sell an item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 10.5 12 3l9 7.5"></path>
+                        <path d="M5 9.5V21h14V9.5M9 21v-6h6v6"></path>
+                    </svg>
+                </a>
+                <button class="sign-in" id="sign-in-button" type="button">Sign In</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="welcome-user" id="welcome-user" hidden></p>
+                    <h1 id="hero-title">Your Campus Marketplace</h1>
+                    <p>Buy and sell everything you need for campus life. From textbooks to electronics, fashion to services.</p>
+                    <div class="hero-buttons">
+                        <a class="hero-button" href="shop.html">
+                            Start Shopping
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+                        </a>
+                        <a class="hero-button secondary" href="sell.html">Sell an Item</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats" aria-label="Marketplace highlights">
+                    <article class="stat-card">
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+                                <path d="M8 3v4h8V3M8 12h8"></path>
+                                <circle cx="12" cy="12" r="1"></circle>
+                            </svg>
+                        </span>
+                        <strong>1,000+</strong>
+                        <p>Active Listings</p>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3.5"></circle>
+                                <path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20M16 5a3.5 3.5 0 0 1 0 6.8M18 14a5.5 5.5 0 0 1 3.5 5.2V20"></path>
+                            </svg>
+                        </span>
+                        <strong>5,000+</strong>
+                        <p>Students</p>
+                    </article>
+                    <article class="stat-card wide">
+                        <span class="stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m3 17 6-6 4 3 8-9"></path>
+                                <path d="M15 5h6v6"></path>
+                            </svg>
+                        </span>
+                        <strong>Safe &amp; Secure</strong>
+                        <p>A student-friendly campus community</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-section" id="popular-products" aria-labelledby="products-title">
+            <div class="section-heading">
+                <h2 id="products-title">Popular Products</h2>
+                <span class="results-count" id="results-count" aria-live="polite"></span>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <article class="product-card" data-name="iPhone 13 Pro 128GB" data-category="Electronics" data-price="280000">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="iPhone 13 Pro in a hand" loading="lazy">
+                        <div class="labels"><span class="label">Featured</span><span class="label condition">like-new</span></div>
+                        <span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>67</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>iPhone 13 Pro 128GB</h3>
+                        <div class="rating"><span class="star">★</span> 4.5 (23)</div>
+                        <div class="prices"><span class="price">₦280,000</span></div>
+                        <div class="product-meta"><span class="listed-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Yesterday</span><span class="category">Electronics</span></div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-name="Canon EOS M50 Camera" data-category="Electronics" data-price="120000">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Mirrorless camera on a table" loading="lazy">
+                        <div class="labels"><span class="label">Featured</span><span class="label discount">-20%</span><span class="label condition">like-new</span></div>
+                        <span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>56</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Canon EOS M50 Camera</h3>
+                        <div class="rating"><span class="star">★</span> 4.5 (23)</div>
+                        <div class="prices"><span class="price">₦120,000</span><span class="old-price">₦150,000</span></div>
+                        <div class="product-meta"><span class="listed-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Yesterday</span><span class="category">Electronics</span></div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-name="MacBook Pro 13 inch M1 2020" data-category="Electronics" data-price="450000">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="MacBook Pro laptop" loading="lazy">
+                        <div class="labels"><span class="label">Featured</span><span class="label discount">-18%</span><span class="label condition">like-new</span></div>
+                        <span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>45</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>MacBook Pro 13″ M1 2020</h3>
+                        <div class="rating"><span class="star">★</span> 4.5 (23)</div>
+                        <div class="prices"><span class="price">₦450,000</span><span class="old-price">₦550,000</span></div>
+                        <div class="product-meta"><span class="listed-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>2 days ago</span><span class="category">Electronics</span></div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-name="Wireless Mouse and Keyboard" data-category="Electronics" data-price="5500">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="White keyboard and mouse" loading="lazy">
+                        <div class="labels"><span class="label discount">-31%</span><span class="label condition">good</span></div>
+                        <span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>42</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Wireless Mouse &amp; Keyboard</h3>
+                        <div class="rating"><span class="star">★</span> 4.5 (23)</div>
+                        <div class="prices"><span class="price">₦5,500</span><span class="old-price">₦8,000</span></div>
+                        <div class="product-meta"><span class="listed-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>5 days ago</span><span class="category">Electronics</span></div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-name="Gaming Headset RGB" data-category="Electronics" data-price="12000">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Over-ear headphones" loading="lazy">
+                        <div class="labels"><span class="label discount">-33%</span><span class="label condition">like-new</span></div>
+                        <span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>38</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Gaming Headset RGB</h3>
+                        <div class="rating"><span class="star">★</span> 4.5 (23)</div>
+                        <div class="prices"><span class="price">₦12,000</span><span class="old-price">₦18,000</span></div>
+                        <div class="product-meta"><span class="listed-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>3 days ago</span><span class="category">Electronics</span></div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-name="Nike Air Force 1 White" data-category="Fashion & Accessories" data-price="15000">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Nike sneakers" loading="lazy">
+                        <div class="labels"><span class="label discount">-32%</span><span class="label condition">like-new</span></div>
+                        <span class="views"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>34</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Nike Air Force 1 White</h3>
+                        <div class="rating"><span class="star">★</span> 4.5 (23)</div>
+                        <div class="prices"><span class="price">₦15,000</span><span class="old-price">₦22,000</span></div>
+                        <div class="product-meta"><span class="listed-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>3 days ago</span><span class="category">Fashion &amp; Accessories</span></div>
+                    </div>
+                </article>
+            </div>
+            <p class="empty-state" id="empty-state">No products match your search. Try another name or category.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Campus Market · <a href="about.html">About us</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const searchInput = document.getElementById("product-search");
+        const productCards = Array.from(document.querySelectorAll(".product-card"));
+        const emptyState = document.getElementById("empty-state");
+        const resultsCount = document.getElementById("results-count");
+        const toast = document.getElementById("toast");
+        const signInButton = document.getElementById("sign-in-button");
+        const campusAuth = window.CampusMarketAuth;
+        const welcomeUser = document.getElementById("welcome-user");
+        let toastTimeout;
+        let cartCount = 0;
+        let favoritesCount = 0;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add("visible");
+            window.clearTimeout(toastTimeout);
+            toastTimeout = window.setTimeout(() => toast.classList.remove("visible"), 2600);
+        }
+
+        async function requireSignedInUser() {
+            try {
+                const { user, error } = await campusAuth.getUser();
+                if (error) {
+                    showToast(error.message);
+                    return false;
+                }
+                if (!user) {
+                    window.location.assign(campusAuth.authUrl("signup", "index.html"));
+                    return false;
+                }
+                return true;
+            } catch (error) {
+                showToast(`Could not check your account: ${error instanceof Error ? error.message : String(error)}`);
+                return false;
+            }
+        }
+
+        function filterProducts() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            productCards.forEach(card => {
+                const searchableText = `${card.dataset.name} ${card.dataset.category}`.toLowerCase();
+                const matches = searchableText.includes(query);
+                card.hidden = !matches;
+                if (matches) visibleCount += 1;
+            });
+
+            emptyState.classList.toggle("visible", visibleCount === 0);
+            resultsCount.textContent = query ? `${visibleCount} ${visibleCount === 1 ? "result" : "results"}` : "";
+        }
+
+        searchInput.addEventListener("input", filterProducts);
+
+        document.getElementById("cart-button").addEventListener("click", async () => {
+            if (!await requireSignedInUser()) return;
+            if (cartCount === 0) {
+                cartCount = 1;
+                const badge = document.getElementById("cart-count");
+                badge.textContent = cartCount;
+                badge.hidden = false;
+                showToast("You’re signed in. Checkout is coming soon.");
+            } else {
+                showToast(`Your cart has ${cartCount} ${cartCount === 1 ? "item" : "items"}.`);
+            }
+        });
+
+        document.getElementById("favorites-button").addEventListener("click", async () => {
+            if (!await requireSignedInUser()) return;
+            favoritesCount = favoritesCount === 0 ? 1 : 0;
+            const badge = document.getElementById("favorites-count");
+            badge.textContent = favoritesCount;
+            badge.hidden = favoritesCount === 0;
+            showToast(favoritesCount ? "Favorites are coming soon." : "Your favorites are clear.");
+        });
+
+        signInButton.addEventListener("click", async () => {
+            try {
+                const { user, error } = await campusAuth.getUser();
+                if (error) {
+                    showToast(error.message);
+                    return;
+                }
+                if (!user) {
+                    window.location.assign(campusAuth.authUrl("login", "index.html"));
+                    return;
+                }
+
+                const { error: signOutError } = await campusAuth.client.auth.signOut();
+                if (signOutError) {
+                    showToast(`Could not sign out: ${signOutError.message}`);
+                    return;
+                }
+                signInButton.textContent = "Sign In";
+            } catch (error) {
+                showToast(`Account request failed: ${error instanceof Error ? error.message : String(error)}`);
+            }
+        });
+
+        if (campusAuth.client) {
+            campusAuth.client.auth.onAuthStateChange((_event, session) => {
+                signInButton.textContent = session ? "Sign Out" : "Sign In";
+                welcomeUser.hidden = !session;
+                welcomeUser.textContent = session
+                    ? `Welcome, ${campusAuth.displayNameForUser(session.user)}`
+                    : "";
+            });
+
+            campusAuth.getUser().then(({ user, error }) => {
+                if (error) {
+                    showToast(`Could not load your account: ${error.message}`);
+                    return;
+                }
+                if (user) {
+                    welcomeUser.textContent = `Welcome, ${campusAuth.displayNameForUser(user)}`;
+                    welcomeUser.hidden = false;
+                    signInButton.textContent = "Sign Out";
+                }
+            }).catch(error => {
+                showToast(`Could not load your account: ${error instanceof Error ? error.message : String(error)}`);
+            });
+        }
+
+        searchInput.addEventListener("keydown", event => {
+            if (event.key !== "Enter") return;
+            event.preventDefault();
+            const url = new URL("shop.html", window.location.href);
+            url.searchParams.set("q", searchInput.value.trim());
+            window.location.assign(url.href);
+        });
+    </script>
+</body>
+
+</html>
