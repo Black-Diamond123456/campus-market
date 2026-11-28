@@ -9,6 +9,24 @@ create table if not exists public.product_listings (
     created_at timestamptz not null default now()
 );
 
+do $$
+begin
+    if not exists (
+        select 1
+        from pg_constraint
+        where conname = 'product_listings_status_check'
+            and conrelid = 'public.product_listings'::regclass
+            and pg_get_constraintdef(oid) like '%sold%'
+    ) then
+        alter table public.product_listings
+            drop constraint if exists product_listings_status_check;
+        alter table public.product_listings
+            add constraint product_listings_status_check
+            check (status in ('active', 'sold', 'removed'));
+    end if;
+end
+$$;
+
 alter table public.product_listings
     add column if not exists description text not null default '';
 
@@ -30,7 +48,11 @@ $$;
 alter table public.product_listings enable row level security;
 
 grant select on public.product_listings to anon, authenticated;
-grant insert, update, delete on public.product_listings to authenticated;
+grant insert, delete on public.product_listings to authenticated;
+revoke update on public.product_listings from authenticated;
+revoke update (id, seller_id, name, description, price, image_path, status, created_at)
+    on public.product_listings from authenticated;
+grant update (status) on public.product_listings to authenticated;
 
 drop policy if exists "Anyone can browse active listings" on public.product_listings;
 create policy "Anyone can browse active listings"
@@ -55,10 +77,31 @@ create policy "Sellers can update their own listings"
     for update
     to authenticated
     using (seller_id = (select auth.uid()))
-    with check (
-        seller_id = (select auth.uid())
-        and split_part(image_path, '/', 1) = (select auth.uid()::text)
-    );
+    with check (seller_id = (select auth.uid()));
+
+create or replace function public.mark_product_listing_sold(p_listing_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    update public.product_listings
+    set status = 'sold'
+    where id = p_listing_id
+        and seller_id = (select auth.uid())
+        and status = 'active';
+
+    if not found then
+        raise exception 'Listing is not active or is not owned by the current user.'
+            using errcode = '42501';
+    end if;
+end
+$$;
+
+revoke all on function public.mark_product_listing_sold(uuid) from public, anon, authenticated;
+grant execute on function public.mark_product_listing_sold(uuid) to authenticated;
+notify pgrst, 'reload schema';
 
 drop policy if exists "Sellers can delete their own listings" on public.product_listings;
 create policy "Sellers can delete their own listings"

@@ -299,6 +299,17 @@
             color: #9c263c;
         }
 
+        .action-notice {
+            margin: 0 0 14px;
+            padding: 11px 13px;
+            border: 1px solid #ccebdc;
+            border-radius: 8px;
+            background: #f1fbf5;
+            color: #246340;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
         .header-links .inbox-link {
             display: grid;
             width: 30px;
@@ -417,6 +428,23 @@
             opacity: .65;
         }
 
+        .mark-sold-button {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 18px;
+            border: 1px solid #f0cbd2;
+            border-radius: 8px;
+            background: #fff4f5;
+            color: #a52e43;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .mark-sold-button:disabled {
+            cursor: wait;
+            opacity: .65;
+        }
+
         @media (max-width: 900px) {
             .product-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -522,6 +550,7 @@
             <h2>Items for sale</h2>
             <span class="results-count" id="results-count" aria-live="polite"></span>
         </div>
+        <p class="action-notice" id="action-notice" role="status" aria-live="polite" hidden></p>
         <section class="product-grid" id="product-grid" aria-label="Products for sale">
             <p class="state-message visible" id="state-message" role="status" aria-live="polite">Loading items for sale…</p>
         </section>
@@ -539,6 +568,7 @@
             <p class="detail-description" id="detail-description"></p>
             <p class="detail-note" id="detail-note">Seller payment details are only shared in a private conversation. Always check your payment with your bank.</p>
             <button class="message-seller-button" id="message-seller-button" type="button">Message seller</button>
+            <button class="mark-sold-button" id="mark-sold-button" type="button" hidden>Sold</button>
         </div>
     </dialog>
 
@@ -555,6 +585,8 @@
         const accountButton = document.getElementById("account-button");
         const itemDialog = document.getElementById("item-dialog");
         const messageSellerButton = document.getElementById("message-seller-button");
+        const markSoldButton = document.getElementById("mark-sold-button");
+        const actionNotice = document.getElementById("action-notice");
         const listingRecords = [];
         let selectedListing = null;
         const priceFormatter = new Intl.NumberFormat("en-NG", {
@@ -566,6 +598,17 @@
         function setMessage(message, isError) {
             stateMessage.textContent = message;
             stateMessage.className = `state-message visible${isError ? " error" : ""}`;
+        }
+
+        function describeError(error) {
+            if (error instanceof Error) return error.message;
+            if (typeof error === "string") return error;
+            if (error && typeof error === "object") {
+                const parts = [error.message, error.details, error.hint, error.code]
+                    .filter(value => typeof value === "string" && value.trim());
+                if (parts.length) return parts.join(" — ");
+            }
+            return String(error);
         }
 
         function updateWelcome(user) {
@@ -642,7 +685,11 @@
 
             const isSeller = listing.seller_id === currentUserId;
             document.getElementById("detail-note").textContent = "Seller payment details are only shared in a private conversation. Always check your payment with your bank.";
-            messageSellerButton.disabled = Boolean(isSeller);
+            messageSellerButton.hidden = Boolean(isSeller);
+            markSoldButton.hidden = !isSeller;
+            markSoldButton.disabled = false;
+            markSoldButton.textContent = "Sold";
+            messageSellerButton.disabled = false;
             messageSellerButton.textContent = isSeller ? "This is your listing" : "Message seller";
             itemDialog.showModal();
         }
@@ -717,6 +764,42 @@
         document.getElementById("detail-close").addEventListener("click", () => itemDialog.close());
         itemDialog.addEventListener("click", event => {
             if (event.target === itemDialog) itemDialog.close();
+        });
+
+        markSoldButton.addEventListener("click", async () => {
+            if (!selectedListing) return;
+
+            const listing = selectedListing;
+            markSoldButton.disabled = true;
+            markSoldButton.textContent = "Updating...";
+            document.getElementById("detail-note").textContent = "";
+
+            try {
+                const { user, error: userError } = await campusAuth.getUser();
+                if (userError) throw userError;
+                if (!user || user.id !== listing.seller_id) {
+                    throw new Error("Only the seller can mark this item as sold.");
+                }
+
+                const { error } = await campusAuth.client.rpc("mark_product_listing_sold", {
+                    p_listing_id: listing.id
+                });
+
+                if (error) throw error;
+
+                const listingIndex = listingRecords.findIndex(item => item.id === listing.id);
+                if (listingIndex !== -1) listingRecords.splice(listingIndex, 1);
+                itemDialog.close();
+                renderListings();
+                actionNotice.textContent = `"${listing.name}" was marked as sold and removed from the shop.`;
+                actionNotice.hidden = false;
+            } catch (error) {
+                console.error("Could not mark listing as sold:", error);
+                document.getElementById("detail-note").textContent = `Could not mark this item as sold: ${describeError(error)}`;
+            } finally {
+                markSoldButton.disabled = false;
+                markSoldButton.textContent = "Sold";
+            }
         });
 
         messageSellerButton.addEventListener("click", async () => {
