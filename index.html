@@ -768,7 +768,6 @@
                         <circle cx="10" cy="20" r="1"></circle>
                         <circle cx="18" cy="20" r="1"></circle>
                     </svg>
-                    <span class="count-badge" id="cart-count" hidden>0</span>
                 </button>
                 <a class="icon-button" href="messages.html" aria-label="Inbox">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -955,7 +954,6 @@
         const campusAuth = window.CampusMarketAuth;
         const welcomeUser = document.getElementById("welcome-user");
         let toastTimeout;
-        let cartCount = 0;
         let favoritesCount = 0;
 
         function showToast(message) {
@@ -1000,17 +998,8 @@
 
         searchInput.addEventListener("input", filterProducts);
 
-        document.getElementById("cart-button").addEventListener("click", async () => {
-            if (!await requireSignedInUser()) return;
-            if (cartCount === 0) {
-                cartCount = 1;
-                const badge = document.getElementById("cart-count");
-                badge.textContent = cartCount;
-                badge.hidden = false;
-                showToast("You’re signed in. Checkout is coming soon.");
-            } else {
-                showToast(`Your cart has ${cartCount} ${cartCount === 1 ? "item" : "items"}.`);
-            }
+        document.getElementById("cart-button").addEventListener("click", () => {
+            showToast("Shopping cart coming soon.");
         });
 
         document.getElementById("favorites-button").addEventListener("click", async () => {
