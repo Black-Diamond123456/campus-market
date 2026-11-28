@@ -227,6 +227,7 @@
         }
 
         .founder-name {
+            display: block;
             padding: 10px 12px;
             border: 1px solid #f0e5f4;
             border-radius: 9px;
@@ -234,6 +235,13 @@
             color: #514655;
             font-size: 12px;
             font-weight: 700;
+            text-decoration: none;
+            transition: border-color .2s, transform .2s;
+        }
+
+        .founder-name:hover {
+            transform: translateY(-1px);
+            border-color: #d7b4e3;
         }
 
         .mission-card {
@@ -548,8 +556,8 @@
                 <p class="section-label">Meet the founders</p>
                 <h2 id="founders-title">Two students. One campus-first idea.</h2>
                 <div class="founder-names">
-                    <div class="founder-name">Anisiebo Henry</div>
-                    <div class="founder-name">Osondu Samuel</div>
+                    <a class="founder-name" href="founder.html?person=henry">Anisiebo Henry</a>
+                    <a class="founder-name" href="founder.html?person=samuel">Osondu Samuel</a>
                 </div>
             </aside>
         </div>

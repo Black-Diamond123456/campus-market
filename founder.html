@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Meet the founders of Campus Market.">
+    <title>Meet the Founders — Campus Market</title>
+    <style>
+        :root {
+            --ink: #171923;
+            --muted: #737681;
+            --line: #e8e8ed;
+            --purple: #a64dd0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: #f8f8fb;
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .site-header {
+            height: 66px;
+            border-bottom: 1px solid #f0f0f2;
+            background: #fff;
+        }
+
+        .header-inner {
+            display: flex;
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            font-size: 17px;
+            font-weight: 760;
+            letter-spacing: -.55px;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(145deg, #ff914c, #e83f72);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 850;
+            letter-spacing: -.5px;
+        }
+
+        .back-link {
+            color: #565862;
+            font-size: 13px;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--purple);
+        }
+
+        .hero {
+            background: linear-gradient(112deg, #ff792b 0%, #e96d72 48%, #bd4dcc 100%);
+            color: #fff;
+        }
+
+        .hero-inner {
+            width: min(900px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 38px 0;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: rgba(255, 255, 255, .84);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 780;
+            letter-spacing: -1.6px;
+            line-height: 1.1;
+        }
+
+        main {
+            display: grid;
+            width: min(900px, calc(100% - 40px));
+            grid-template-columns: minmax(240px, .82fr) minmax(0, 1.18fr);
+            align-items: center;
+            gap: 34px;
+            margin: 36px auto 60px;
+        }
+
+        .portrait-frame {
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            border: 7px solid #fff;
+            border-radius: 20px;
+            background: #f1e9f4;
+            box-shadow: 0 12px 32px rgba(27, 24, 40, .12);
+        }
+
+        .portrait-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-card {
+            padding: 30px;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: #fff;
+            box-shadow: 0 6px 22px rgba(27, 24, 40, .06);
+        }
+
+        .role {
+            display: inline-block;
+            margin: 0 0 12px;
+            padding: 6px 10px;
+            border-radius: 99px;
+            background: #f8eafb;
+            color: #943cac;
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .profile-card h2 {
+            margin: 0;
+            font-size: clamp(26px, 4vw, 36px);
+            font-weight: 780;
+            letter-spacing: -1.1px;
+            line-height: 1.15;
+        }
+
+        .bio {
+            margin: 16px 0 23px;
+            color: #646570;
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .github-link {
+            display: inline-flex;
+            min-height: 43px;
+            align-items: center;
+            gap: 9px;
+            padding: 0 15px;
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg, #ff8248, #e93065);
+            box-shadow: 0 4px 11px rgba(222, 59, 96, .18);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 750;
+            text-decoration: none;
+            transition: transform .18s;
+        }
+
+        .github-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .github-link svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
+        .profile-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid #efeff2;
+        }
+
+        .profile-nav a {
+            color: #8d469e;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .profile-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .site-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--line);
+            background: #fff;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .site-footer a {
+            color: #a247bf;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .not-found {
+            grid-column: 1 / -1;
+            padding: 42px 25px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .not-found h2 {
+            margin: 0;
+        }
+
+        .not-found p {
+            color: var(--muted);
+        }
+
+        .not-found a {
+            color: #a247bf;
+            font-weight: 700;
+        }
+
+        @media (max-width: 650px) {
+
+            .header-inner,
+            .hero-inner {
+                width: calc(100% - 32px);
+            }
+
+            main {
+                width: calc(100% - 28px);
+                max-width: 460px;
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-top: 24px;
+            }
+
+            .portrait-frame {
+                max-height: 440px;
+                aspect-ratio: 1 / 1;
+            }
+
+            .profile-card {
+                padding: 24px 21px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .brand {
+                font-size: 15px;
+            }
+
+            .back-link {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html" aria-label="Campus Market home">
+                <span class="brand-mark">CM</span>
+                <span>Campus Market</span>
+            </a>
+            <a class="back-link" href="about.html">← About us</a>
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+        <div class="hero-inner">
+            <p class="eyebrow">Campus Market founders</p>
+            <h1 id="page-title">Meet the people behind the marketplace.</h1>
+        </div>
+    </section>
+
+    <main id="profile">
+        <p class="not-found" id="not-found" hidden>
+            <strong>Founder profile not found.</strong>
+            <a href="about.html">Return to About Us</a>
+        </p>
+        <div class="portrait-frame" id="portrait-frame" hidden>
+            <img id="portrait" alt="">
+        </div>
+        <section class="profile-card" id="profile-card" aria-labelledby="founder-name" hidden>
+            <p class="role" id="founder-role"></p>
+            <h2 id="founder-name"></h2>
+            <p class="bio" id="founder-bio"></p>
+            <a class="github-link" id="github-link" href="#" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.7 2.2 3.3 1.6.1-.7.4-1.2.7-1.5-2.5-.3-5.2-1.3-5.2-5.5 0-1.2.4-2.2 1.2-3-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.1 1.1a10.7 10.7 0 0 1 5.6 0C17 5.8 18 6.1 18 6.1c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3 0 4.2-2.7 5.2-5.2 5.5.4.3.8 1 .8 2v3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z">
+                    </path>
+                </svg>
+                <span id="github-label"></span>
+            </a>
+            <div class="profile-nav">
+                <a id="previous-founder" href="founder.html?person=henry">← Previous founder</a>
+                <a id="next-founder" href="founder.html?person=samuel">Next founder →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Campus Market · <a href="shop.html">Explore the marketplace</a>
+    </footer>
+
+    <script>
+        const founders = {
+            henry: {
+                name: "Anisiebo Henry",
+                role: "Co-Founder",
+                image: "images/henry.jpg",
+                bio: "Developer with 4 years of coding experience. Henry brings the technical depth behind Campus Market.",
+                github: "Henryflux-Dev",
+                githubUrl: "https://github.com/Henryflux-Dev"
+            },
+            samuel: {
+                name: "Osondu Samuel",
+                role: "Co-Founder",
+                image: "images/samuel.jpg",
+                bio: "Computer science student and developer with 2 years of coding experience. Samuel builds and ships the features students use every day.",
+                github: "Black-Diamond123456",
+                githubUrl: "https://github.com/Black-Diamond123456"
+            }
+        };
+
+        const founder = founders[new URLSearchParams(window.location.search).get("person")];
+        const notFound = document.getElementById("not-found");
+
+        if (!founder) {
+            notFound.hidden = false;
+        } else {
+            document.title = `${founder.name} — Campus Market`;
+            document.getElementById("portrait").src = founder.image;
+            document.getElementById("portrait").alt = `Photo of ${founder.name}`;
+            document.getElementById("founder-role").textContent = founder.role;
+            document.getElementById("founder-name").textContent = founder.name;
+            document.getElementById("founder-bio").textContent = founder.bio;
+            document.getElementById("github-link").href = founder.githubUrl;
+            document.getElementById("github-label").textContent = `GitHub: ${founder.github}`;
+            document.getElementById("portrait-frame").hidden = false;
+            document.getElementById("profile-card").hidden = false;
+
+            if (founder === founders.henry) {
+                document.getElementById("previous-founder").hidden = true;
+            } else {
+                document.getElementById("next-founder").hidden = true;
+            }
+        }
+    </script>
+</body>
+
+</html>
